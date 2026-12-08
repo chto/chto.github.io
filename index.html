@@ -49,11 +49,12 @@
 										<ul>
 											<li><a href="#about" class="scrolly">About</a></li>
 											<li><a href="#research" class="scrolly">Research</a></li>
-											<li><a href="interactive.html">Interactive</a></li>
+											<li><a href="Roman_commissioning/" class="menu-roman">Roman Commissioning</a></li>
 											<li><a href="#publications" class="scrolly">Publications</a></li>
 											<li><a href="#mentoring" class="scrolly">Mentoring &amp; Outreach</a></li>
 											<li><a href="#presentations" class="scrolly">Presentations</a></li>
 											<li><a href="assets/docs/Chun_Hao_To_CV.pdf" target="_blank">CV</a></li>
+											<li><a href="interactive.html">Interactive</a></li>
 										</ul>
 									</div>
 								</li>
@@ -80,8 +81,10 @@
 						<div class="inner">
 							<header class="major">
 								<h2>About Me</h2>
-								<p>Hi and welcome! I am an astrophysicist and a Schmidt AI fellow at <a href="https://astrophysics.uchicago.edu/people/profile/chun-hao-to/">the University of Chicago</a>.</p>
-								<p>My main research interests are studying how structure grows in the universe, how structure growth affects galaxy's evolution, how to use galaxy as a probe of the nature of dark energy, and how to combine multiple probes of dark energy to yield best constraints. I use dark matter simulations, empirical models of galaxy-halo connections, theory, and deep survey data to tackle these questions.</p>
+								<p>I am an astrophysicist and a Schmidt AI fellow at <a href="https://astrophysics.uchicago.edu/people/profile/chun-hao-to/">the University of Chicago</a>.</p>
+								<p>My main research interests are studying how structure grows in the universe, how structure growth affects galaxy's evolution, and how to use galaxy as a probe of the nature of dark energy and dark matter. I use dark matter simulations, empirical models of galaxy-halo connections, theory, and deep survey data to tackle these questions.</p>
+								<p><b>New:</b> Recently, I had the privilege to participating in the commissioning of the Roman Space Telescope. See some of the highlights below.  </p>
+								<ul class="actions special"><li><a href="Roman_commissioning/" class="button primary">Roman Commissioning</a></li></ul>
 								<p>While I am not doing research, I enjoy playing badminton and biking.</p>
 								<p>Contact: chunhaoto (at) gmail.com</p>
 							</header>
@@ -114,8 +117,46 @@
 						<section class="spotlight">
 							<div class="image"><img src="assets/images/Roman.png" alt="Roman Space Telescope" /></div><div class="content">
 								<h2>Cosmology with the Roman<br />Space Telescope</h2>
-								<p> I am deeply involved in the Roman High Latitude Imaging Survey Project Infrastructure Team (HLIS-PIT). I currently serve as the Catalog and Statistics (CAS) working group chair and also lead the development of photometric redshift estimation pipeline through the self-organizing map algorithm.  In addition, I am developing Slimfarmer, a photometric measurement pipeline tailored to the unique challenges of space-based imaging with Roman. Unlike ground-based surveys, Roman faces significant correlated 1/f noise across pixels. Even after standard mitigation scheme adopted in JWST, the photometry error will be underestimated by several factors.</p>
-								<p>SlimFarmer performs source detection via SEP and multi-object model fitting via Tractor, and features forced Rubin photometry scheme for joint survey analyses. It also features empirical flux-uncertainty corrections that account for correlated noise.  This pipeline is being developed for the Roman HLIS-PIT and will enable precision photometry critical for Roman's weak lensing, galaxy clustering, and galaxy cluster science.</p>
+                        <style>
+    .roman-key {
+        color: #7cc4e8;
+        font-weight: 600;
+    }
+
+    .roman-technical {
+        color: #9a96a0;
+    }
+</style>
+
+<p>
+    I am deeply involved in the Roman High Latitude Imaging Survey Project
+    Infrastructure Team (HLIS-PIT). I currently serve as the
+    <span class="roman-key">Catalog and Statistics (CAS) working group chair</span>
+    and also lead the development of a
+    <span class="roman-key">photometric redshift estimation pipeline</span>
+    through the self-organizing map algorithm. In addition, I am developing
+    <span class="roman-key">SlimFarmer</span>, a photometric measurement
+    pipeline tailored to the unique challenges of space-based imaging with Roman.
+    <span class="roman-technical">
+        Unlike ground-based surveys, Roman faces significant correlated
+        1/f noise across pixels. Even after standard mitigation schemes
+        adopted in JWST, photometric errors can be underestimated by
+        factors of a few.
+    </span>
+</p>
+
+<!-- <p>
+    <span class="roman-technical">
+        SlimFarmer performs source detection via SEP and multi-object model
+        fitting via Tractor, and supports forced Rubin photometry for joint
+        survey analyses. It also features empirical flux-uncertainty
+        corrections that account for correlated noise.
+    </span>
+    This pipeline is being developed for the Roman HLIS-PIT and will enable
+    precision photometry critical for Roman's
+    <span class="roman-key">weak lensing, galaxy clustering, and galaxy cluster science</span>.
+</p>
+-->
 								<ul class="actions">
 									<li><a href="https://roman-hlis-cosmology.caltech.edu/" target="_blank" rel="noopener noreferrer" class="button">Roman HLIS Cosmology</a></li>
                            <li><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260709849T/abstract" class="button">Read Paper 1</a></li>
@@ -124,8 +165,20 @@
 						</section>
 						<section class="spotlight">
 							<div class="image"><img src="assets/images/6x2pt_allcosmo_blind.png" alt="Multi-probe cluster cosmology" /></div><div class="content">
-								<h2>Multi-probe cluster cosmology<br />with galaxy surveys</h2>
-								<p>I develop and validate a framework for cluster cosmology that treats galaxy clusters as part of the full large-scale structure rather than as isolated objects. This approach not only enables precision constraints from photometrically selected clusters, but also naturally combines cluster information with other probes in wide imaging surveys. Specifically, I jointly model the abundance of galaxy clusters and a set of large-scale two-point correlations: galaxy clustering, galaxy&ndash;cluster cross-correlations, cluster clustering, and cluster&ndash;galaxy weak lensing. I have led this analysis for DES Year 1 and Year 3, and am now leading the final DES multiprobe analysis combining clusters, galaxies, weak lensing, and Type Ia supernovae to test evolving dark energy.</p>
+								<h2>Multi-probe cosmology with galaxy surveys</h2>
+                        <p>
+    I develop and validate a framework
+    that <span class="roman-key"> treats galaxy clusters as part of the full large-scale structure  </span>
+    rather than as isolated objects. This approach not only enables precision
+    constraints from photometrically selected clusters, but also naturally
+    combines cluster information with other probes in wide imaging surveys.
+    I have led this analysis for
+    <span class="roman-key">DES Year 1 and Year 3</span>,
+    and am now leading the
+    <span class="roman-key">final DES multiprobe analysis</span>
+    combining clusters, galaxies, weak lensing, and Type Ia supernovae
+    to test <span class="roman-key">evolving dark energy</span>.
+</p>
 								<ul class="actions">
 									<li><a href="https://ui.adsabs.harvard.edu/abs/2020arXiv200810757T/abstract" class="button">Read Paper 1</a></li>
 									<li><a href="https://ui.adsabs.harvard.edu/abs/2021PhRvL.126n1301T/abstract" class="button">Read Paper 2</a></li>
@@ -137,8 +190,24 @@
 						<section class="spotlight">
 							<div class="image"><img src="assets/images/Feedback.png" alt="Baryonic feedback" /></div><div class="content">
 								<h2>Baryonic feedback and<br />small-scale weak lensing</h2>
-								<p>Baryonic feedback from processes such as AGN activity and supernovae redistributes matter on nonlinear scales and currently limits the cosmological information we can extract from small-scale weak-lensing measurements. Galaxy clusters uniquely encode this baryon physics and therefore provide a natural calibration channel for weak-lensing cosmology with surveys like Rubin LSST and Roman.</p>
-								<p>I developed a fully differentiable framework that links baryonic physics&mdash;encoded in cluster mass&ndash;tSZ scaling relations&mdash;to its impact on the total matter distribution. A student I mentored, Nihar Dalal, has applied this framework to ACT-detected clusters with DES weak-lensing mass calibration, delivering the first observational constraint on baryonic feedback from tSZ-selected clusters.</p>
+                        <p>
+    Baryonic feedback from processes such as AGN activity and supernovae
+    redistributes matter on nonlinear scales and currently limits the
+    cosmological information we can extract from small-scale weak-lensing
+    measurements. 
+</p>
+
+<p>
+    I developed a
+    <span class="roman-key">fully differentiable framework</span>
+    that links baryonic physics<span class="roman-technical">&mdash;encoded
+    in cluster mass&ndash;tSZ scaling relations&mdash;</span>to its impact
+    on the total matter distribution. A student I mentored, Nihar Dalal,
+    has applied this framework to ACT-detected clusters with DES weak-lensing
+    mass calibration, delivering the
+    <span class="roman-key">first observational constraint on baryonic feedback
+    from tSZ-selected clusters</span>.
+</p>
 								<ul class="actions">
 									<li><a href="https://ui.adsabs.harvard.edu/abs/2024JCAP...03..037T/abstract" class="button">Read Paper 1</a></li>
 									<li><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250704476D/abstract" class="button">Read Paper 2</a></li>
@@ -148,7 +217,20 @@
 						<section class="spotlight">
 							<div class="image"><img src="assets/images/decade.png" alt="Galaxy-halo connection" /></div><div class="content">
 								<h2>Galaxy&ndash;halo connection<br />across mass scales</h2>
-								<p>I study the galaxy&ndash;halo connection across mass scales using weak gravitational lensing with careful control of systematics. At high halo masses, I have constrained the galaxy&ndash;halo connection using galaxy clusters in SDSS. At low masses, I use dwarf galaxies from DESI, obtaining some of the first weak-lensing measurements around spectroscopically confirmed dwarfs. Together, these studies map the galaxy&ndash;halo connection from clusters down to dwarfs, providing key inputs for tests of dark matter and models of galaxy formation.</p>
+                        <p>
+    I study the
+    <span class="roman-key">galaxy&ndash;halo connection across mass scales</span>
+    using <span class="roman-key"> weak gravitational lensing </span> with careful control of systematics.
+    At high halo masses, I have constrained the galaxy&ndash;halo connection
+    <span class="roman-key">using galaxy clusters in SDSS</span>.
+    At low masses, I use
+    <span class="roman-key">dwarf galaxies from DESI</span>,
+    obtaining some of the first weak-lensing measurements around spectroscopically
+    confirmed dwarfs.
+    Together, these studies map the galaxy&ndash;halo connection from clusters
+    down to dwarfs, providing key inputs for tests of dark matter
+    and models of galaxy formation.
+</p>
 								<ul class="actions">
 									<li><a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...897...15T/abstract" class="button">Read Paper 1</a></li>
 									<li><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250920458T/abstract" class="button">Read Paper 2</a></li>

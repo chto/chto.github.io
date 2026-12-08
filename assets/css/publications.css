@@ -525,3 +525,7 @@
         padding: 0.85em 1em 0.7em;
     }
 }
+
+/* ── Menu: highlighted entry for the Roman commissioning page ── */
+#menu ul > li > a.menu-roman { color: #7dd3fc; }
+#menu ul > li > a.menu-roman:hover { color: #d4a853; }

@@ -1,0 +1,476 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Roman Commissioning &mdash; Chun-Hao To</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Nancy Grace Roman Space Telescope commissioning preview" />
+		<!-- PRIVATE PREVIEW: exclusive-access data. Remove this line only once the data are public. -->
+		<meta name="robots" content="noindex, nofollow" />
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<link rel="stylesheet" href="../assets/css/publications.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+
+		<style>
+			/* ───────────────────────────────────────────────────────────────
+			   Page-local styles (the Spectral theme stays untouched).
+			   Layout: full-width "bands" that alternate background, each with
+			   a big centred headline and media in rounded cards.
+			   ─────────────────────────────────────────────────────────────── */
+			:root {
+				--rc-black: #000;
+				--rc-graphite: #161617;     /* near-black band */
+				--rc-light: #f5f5f7;        /* light band */
+				--rc-ink: #1d1d1f;          /* text on light */
+				--rc-ink-2: #6e6e73;        /* secondary text on light */
+				--rc-snow: #f5f5f7;         /* text on dark */
+				--rc-snow-2: #c2c2c7;       /* secondary text on dark (brightened for readability) */
+				--rc-link-dark: #2997ff;
+				--rc-link-light: #0066cc;
+				--rc-radius: 28px;
+				--rc-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Open Sans", Helvetica, Arial, sans-serif;
+			}
+			html, body, #page-wrapper, #footer { background: var(--rc-black) !important; }
+
+			/* Bands */
+			.rc-band { padding: 120px 22px; font-family: var(--rc-font); letter-spacing: -0.01em; }
+			.rc-band.dark     { background: var(--rc-black);    color: var(--rc-snow); }
+			.rc-band.graphite { background: var(--rc-graphite); color: var(--rc-snow); }
+			.rc-band.light    { background: var(--rc-light);    color: var(--rc-ink); }
+			.rc-wrap   { max-width: 1040px; margin: 0 auto; }
+			.rc-band, .rc-figure { scroll-margin-top: 64px; }   /* keep #anchors clear of the fixed header */
+			.rc-wide   { max-width: 1320px; margin: 0 auto; }
+
+			/* Typography: undo the theme's uppercase / wide tracking inside bands */
+			.rc-band h1, .rc-band h2, .rc-band h3 {
+				font-family: var(--rc-font); text-transform: none; letter-spacing: -0.025em;
+				font-weight: 700; color: inherit; line-height: 1.08; margin: 0;
+			}
+			.rc-band p { margin: 0 0 1.1em 0; line-height: 1.55; }
+			.rc-band b, .rc-band strong { color: inherit; }
+			.rc-band.dark a, .rc-band.graphite a { color: var(--rc-link-dark); }
+			.rc-band.light a { color: var(--rc-link-light); }
+			.rc-band a:hover { color: inherit; text-decoration: underline; }
+
+			.rc-head { text-align: center; max-width: 1000px; margin: 0 auto 56px auto; }
+			.rc-eyebrow { font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+			.dark .rc-eyebrow, .graphite .rc-eyebrow { color: #7dd3fc; }
+			.light .rc-eyebrow { color: #0071e3; }
+			.rc-head h2 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); }
+			.rc-sub { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.5 !important; margin-top: 20px !important; }
+			.rc-head .rc-sub { text-align: left; }
+			.dark .rc-sub, .graphite .rc-sub { color: var(--rc-snow-2); }
+			.light .rc-sub { color: var(--rc-ink-2); }
+
+			/* Hero */
+			.rc-hero { padding-top: 150px; padding-bottom: 110px; text-align: center; }
+			.rc-hero h1 { font-size: clamp(2.2rem, 8.5vw, 5.6rem); overflow-wrap: anywhere; }
+			.rc-hero .rc-sub { max-width: 1000px; margin-left: auto; margin-right: auto; }
+			.rc-intro { max-width: 1040px; margin: 64px auto 0 auto; text-align: left; font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.6; color: #e0e0e5; }
+			.rc-intro b { color: var(--rc-snow); }
+
+			/* Overview tiles (the numbered list) */
+			.rc-tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 64px; text-align: left; }
+			.rc-tile {
+				display: flex; flex-direction: column; gap: 14px; padding: 36px 36px 34px 36px;
+				background: var(--rc-graphite); border-radius: 22px; color: var(--rc-snow) !important;
+				text-decoration: none !important; border: 1px solid rgba(255,255,255,.06);
+				transition: transform .35s ease, background .35s ease;
+			}
+			.rc-tile:hover { transform: translateY(-4px); background: #1f1f22; }
+			.rc-tile .n { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.02em; color: #7dd3fc; font-variant-numeric: tabular-nums; }
+			.rc-tile h3 { font-size: clamp(1.5rem, 2.4vw, 1.85rem); }
+			.rc-tile p { font-size: 1.15rem; line-height: 1.6; color: var(--rc-snow-2); margin: 0; flex: 1; }
+			.rc-tile .go { font-size: 1.1rem; margin-top: 6px; color: var(--rc-link-dark); }
+			/* 3 across on top, 2 wider below; 2 across on tablets; 1 on phones */
+			.rc-tile { grid-column: span 2; }
+			.rc-tile:nth-child(n+4) { grid-column: span 3; }
+			@media (max-width: 1100px) {
+				.rc-tile, .rc-tile:nth-child(n+4) { grid-column: span 3; }
+				.rc-tile:last-child { grid-column: 1 / -1; }
+			}
+			@media (max-width: 760px) { .rc-tiles { grid-template-columns: 1fr; } .rc-tile, .rc-tile:nth-child(n+4), .rc-tile:last-child { grid-column: auto; padding: 28px 24px; } }
+
+			/* Cards that hold media */
+			.rc-card { border-radius: var(--rc-radius); overflow: hidden; }
+			.light .rc-card    { background: #fff; box-shadow: 0 2px 30px rgba(0,0,0,.06); }
+			.graphite .rc-card { background: #05070c; border: 1px solid rgba(255,255,255,.08); }
+			.dark .rc-card     { background: #05070c; border: 1px solid rgba(255,255,255,.08); }
+
+			/* Footprint iframe */
+			.rc-frame { width: 100%; height: 60vh; border: 0; display: block; overflow: hidden; background: #fff; }
+			.rc-band .rc-more { text-align: center; margin: 28px 0 0 0; font-size: 1.15rem; }
+			.rc-more a { display: inline-block; padding: 12px 26px; border: 1px solid currentColor; border-radius: 999px; }
+			.rc-more a:hover { text-decoration: none; background: rgba(41,151,255,.12); }
+
+			/* Deep-zoom mosaic */
+			.rc-viewer { position: relative; width: 100%; height: 80vh; min-height: 420px; }
+			.rc-viewer .rc-hint {
+				position: absolute; left: 16px; bottom: 14px; z-index: 5; pointer-events: none;
+				font-size: .9rem; color: rgba(245,245,247,.9); background: rgba(0,0,0,.6);
+				padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(6px);
+			}
+			.rc-legend { display: flex; justify-content: center; gap: 28px; font-size: 1.1rem; margin-top: 22px; color: var(--rc-snow-2); }
+			.rc-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+
+			/* Figures */
+			.rc-figure { margin: 0 0 72px 0; }
+			.rc-figure:last-child { margin-bottom: 0; }
+			.rc-narrow .rc-card { max-width: 780px; margin: 0 auto; }   /* tall figure: keep it within one screen */
+			.rc-figure .rc-card { display: block; padding: 22px; cursor: zoom-in; border-bottom: 0 !important; background: #fff; }
+			.rc-figure img { display: block; width: 100%; height: auto; }
+			.rc-figure .rc-card { position: relative; }
+			@media (hover: none) {
+				.rc-figure .rc-card::after {
+					content: "Tap to enlarge"; position: absolute; right: 12px; bottom: 12px;
+					font-size: .8rem; color: #fff; background: rgba(0,0,0,.65); padding: 5px 11px; border-radius: 999px;
+				}
+			}
+			.rc-figure figcaption { max-width: 1040px; margin: 26px auto 0 auto; font-size: clamp(1.08rem, 1.5vw, 1.2rem); line-height: 1.65; text-align: left; }
+			.rc-figure figcaption   { color: var(--rc-snow-2); }
+			.rc-figure figcaption b { color: var(--rc-snow); }
+
+			/* IMCOM side-by-side */
+			.rc-pair { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: center; }
+			.rc-pair .rc-figure { margin: 0; }
+			.rc-pair p { font-size: clamp(1.12rem, 1.6vw, 1.25rem); line-height: 1.65; color: var(--rc-snow-2); }
+			.rc-pair p b { color: var(--rc-snow); }
+			.rc-pair-2 { margin-top: 72px; }
+			@media (max-width: 900px) { .rc-pair { grid-template-columns: 1fr; gap: 32px; } }
+
+			/* Footer note */
+			#footer { border-top: 1px solid rgba(255,255,255,.08) !important; }
+
+			/* Scroll reveal (only when JS is on; off for reduced motion) */
+			.js-reveal .rc-reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+			.js-reveal .rc-reveal.in { opacity: 1; transform: none; }
+			@media (prefers-reduced-motion: reduce) {
+				.js-reveal .rc-reveal { opacity: 1; transform: none; transition: none; }
+			}
+
+			/* Lightbox */
+			.rc-lightbox {
+				position: fixed; inset: 0; z-index: 20000; display: none; align-items: center; justify-content: center;
+				background: rgba(0,0,0,.92); padding: 2vh 2vw; cursor: zoom-out;
+			}
+			.rc-lightbox.open { display: flex; }
+			.rc-lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 12px; }
+
+			@media screen and (max-width: 736px) {
+				.rc-band { padding: 80px 16px; }
+				.rc-hero { padding-top: 110px; }
+				.rc-viewer { height: 62vh; }
+				.rc-figure .rc-card { padding: 10px; }
+				.rc-head { text-align: left; margin-bottom: 36px; }
+				:root { --rc-radius: 18px; }
+			}
+		</style>
+		<script>document.documentElement.classList.add('js-reveal');</script>
+
+		<!-- Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-7Y6H309XV8"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-7Y6H309XV8');
+		</script>
+	</head>
+	<body class="is-preload">
+
+		<!-- Page Wrapper -->
+			<div id="page-wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<h1><a href="../index.html">Chun-Hao To</a></h1>
+						<nav id="nav">
+							<ul>
+								<li class="special">
+									<a href="#menu" class="menuToggle"><span>Menu</span></a>
+									<div id="menu">
+										<ul>
+											<li><a href="../index.html#about">About</a></li>
+											<li><a href="../index.html#research">Research</a></li>
+											<li><a href="../Roman_commissioning/" class="menu-roman">Roman Commissioning</a></li>
+											<li><a href="../index.html#publications">Publications</a></li>
+											<li><a href="../index.html#mentoring">Mentoring &amp; Outreach</a></li>
+											<li><a href="../index.html#presentations">Presentations</a></li>
+											<li><a href="../assets/docs/Chun_Hao_To_CV.pdf" target="_blank">CV</a></li>
+											<li><a href="../interactive.html">Interactive</a></li>
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- ① Hero + overview (black) -->
+					<section class="rc-band dark rc-hero">
+						<div class="rc-wrap">
+							<h1 class="rc-reveal">Roman Commissioning</h1>
+							<p class="rc-sub rc-reveal">Data from the Nancy Grace Roman Space Telescope's Wide Field Instrument.</p>
+
+							<div class="rc-intro rc-reveal">
+                     <p>
+    In 2026, I had the privilege of participating in the commissioning of the
+    Roman Space Telescope. We used the commissioning data to test the pipeline
+    we are building for Roman weak lensing analyses.
+  </p>
+
+  <p>
+    Here are a few previews of Roman data processed with the
+    <a href="https://roman-hlis-cosmology.caltech.edu/"
+       target="_blank" rel="noopener noreferrer">HLIS-PIT</a>
+    pipeline. I put this webpage together to share the excitement I have felt
+    over the past few months.
+  </p>
+
+  <aside aria-label="About these previews"
+         style="margin-top: 1.5em; padding-left: 1em;
+                border-left: 3px solid #aaa; font-size: 0.9em;
+                line-height: 1.6;">
+    <p>
+      Note that this is not an official product release, and the commissioning
+      data are not ideal for the HLIS weak lensing pipeline.
+    </p>
+    <p>
+      The HLIS-PIT team has done much more than what is shown here. This page
+      includes just a few pieces I have directly contributed to.
+    </p>
+							</div>
+						</div>
+
+						<div class="rc-wide">
+							<div class="rc-tiles">
+								<a class="rc-tile rc-reveal scrolly" href="#footprint">
+									<span class="n">01</span>
+									<h3>Footprint</h3>
+									<p>Every Level 1 exposure taken by WFI before Dec 5th, on an interactive sky map.</p>
+									<span class="go">Explore the map &rsaquo;</span>
+								</a>
+								<a class="rc-tile rc-reveal scrolly" href="#mosaic">
+									<span class="n">02</span>
+									<h3>A preview of Roman</h3>
+									<p>Dive into a deep near-infrared mosaic, from the full field down to individual galaxies.</p>
+									<span class="go">Zoom in &rsaquo;</span>
+								</a>
+								<a class="rc-tile rc-reveal scrolly" href="#compare">
+									<span class="n">03</span>
+									<h3>Survey comparisons</h3>
+									<p>Roman next to DES, Rubin, and Euclid. Zooming into strong lenses, faint galaxies and a dropout candidate.</p>
+									<span class="go">Compare &rsaquo;</span>
+								</a>
+								<a class="rc-tile rc-reveal scrolly" href="#imcom">
+									<span class="n">04</span>
+									<h3>IMCOM vs. Drizzle</h3>
+									<p>Comparisons between IMCOM, the HLIS-PIT's main coadding algorithm, and Drizzle.</p>
+									<span class="go">See the PSFs &rsaquo;</span>
+								</a>
+								<a class="rc-tile rc-reveal scrolly" href="#slimfarmer">
+									<span class="n">05</span>
+									<h3>SLIMFARMER first look</h3>
+									<p>A first-look Rubin + Roman catalog of 313,208 sources in EDFS.</p>
+									<span class="go">See the catalog &rsaquo;</span>
+								</a>
+							</div>
+						</div>
+					</section>
+
+				<!-- ② Footprint (graphite) -->
+					<section class="rc-band graphite" id="footprint">
+						<div class="rc-wide">
+							<div class="rc-head rc-reveal">
+								<h2>Where Roman has looked</h2>
+								<p class="rc-sub">Every Level-1 WFI exposure from the MAST archive, binned onto 3&prime; equal-area cells on a Mollweide projection. Filter by program, exposure type and filter, overlay the Rubin DP2, Euclid DR1 and DESI DR1 footprints, and click a red marker to fly to a field.</p>
+							</div>
+							<div class="rc-card rc-reveal">
+								<iframe class="rc-frame" id="footprint-frame" src="roman_comm_footprint_L1.html" title="Roman WFI commissioning footprint" loading="lazy"></iframe>
+							</div>
+							<p class="rc-more"><a href="roman_comm_footprint_L1.html" target="_blank">Open full screen &rsaquo;</a></p>
+						</div>
+					</section>
+
+				<!-- ③ Mosaic (black) -->
+					<section class="rc-band dark" id="mosaic">
+						<div class="rc-wide">
+							<div class="rc-head rc-reveal">
+								<h2>A glimpse of the future</h2>
+								<p class="rc-sub">A J129 + H158 color composite of imcom coadds in the HLTDS commissioning field (PID:1062), 44,130 &times; 39,829 pixels. Scroll or pinch to zoom, drag to pan, and use the full-screen button for the best view.</p>
+							</div>
+							<div class="rc-card rc-reveal">
+								<div class="rc-viewer" id="osd">
+									<span class="rc-hint">scroll / pinch to zoom &middot; drag to pan &middot; double-click to zoom in</span>
+								</div>
+							</div>
+							<div class="rc-legend">
+								<span><i class="rc-swatch" style="background:#ff8000"></i>H158</span>
+								<span><i class="rc-swatch" style="background:#0080ff"></i>J129</span>
+							</div>
+						</div>
+					</section>
+
+				<!-- ④ Comparisons (graphite) -->
+					<section class="rc-band graphite" id="compare">
+						<div class="rc-wrap">
+							<div class="rc-head rc-reveal">
+								<h2>Stage IV is present!</h2>
+								<p class="rc-sub"> 
+Here, I show the same patches of sky as seen by DES DR2, Rubin DP2, the Euclid wide survey, and Roman, zooming in on a strong gravitational lens, a field of faint galaxies, and a dropout candidate. I have had so much fun working with DES data, and it feels almost unreal that we now have even better data covering a much wider range of wavelengths. Together, Rubin, Euclid, and Roman are changing what we can do in survey astronomy, and it is hard to believe that this is just the beginning.</p>
+							</div>
+
+							<figure class="rc-figure rc-reveal">
+								<a class="rc-card" href="strong_lensing.png"><img src="strong_lensing.png" alt="A strong gravitational lens seen by DES, Rubin, Euclid and Roman" loading="lazy" /></a>
+								<figcaption><b>A strong gravitational lens.</b> Zoom-in plot of a galaxy strong lensing system.</figcaption>
+							</figure>
+
+							<figure class="rc-figure rc-reveal">
+								<a class="rc-card" href="deep_sky.png"><img src="deep_sky.png" alt="A deep field comparison between DES, Rubin, Euclid and Roman" loading="lazy" /></a>
+								<figcaption><b>Faint, extended structure.</b> A field of faint galaxies.</figcaption>
+							</figure>
+
+							<figure class="rc-figure rc-reveal rc-narrow" id="dropout">
+								<a class="rc-card" href="Dropout_web.png"><img src="Dropout_web.png" alt="Cutouts of a dropout candidate in g r i z y, Roman J H and Euclid VIS J H" loading="lazy" /></a>
+								<figcaption><b>A dropout candidate: invisible in the optical, bright in the infrared.</b> The source marked with the red cross (RA 59.18576&deg;, Dec &minus;49.02484&deg;) has S/N &le; 3.5 in every optical band (g, r, i, z, y) and in Euclid VIS, but is detected at S/N = 4.1 in Roman J and 10.7 in Roman H, and is also seen in Euclid H. The cyan circle marks a nearby neighbour. Cutouts are 3&Prime; across.</figcaption>
+							</figure>
+						</div>
+					</section>
+
+
+				<!-- ⑤ IMCOM (black) -->
+					<section class="rc-band dark" id="imcom">
+						<div class="rc-wide">
+							<div class="rc-head rc-reveal">
+								<h2>IMCOM vs. Drizzle</h2>
+							</div>
+							<div class="rc-pair rc-reveal">
+								<figure class="rc-figure">
+									<a class="rc-card" href="imcom_vs_drizzle.png"><img src="imcom_vs_drizzle.png" alt="Output PSF from IMCOM and from Drizzle, log color scale" loading="lazy" /></a>
+								</figure>
+								<div>
+									<p>Weak lensing needs the point-spread function of the coadded image to be known, and stable, to high precision. The two panels show the output PSF from combining the same Roman exposures with <b>IMCOM</b> and with <b>Drizzle</b>.</p>
+									<p>IMCOM (<a href="https://arxiv.org/abs/1105.2852" target="_blank" rel="noopener noreferrer">Rowe, Hirata &amp; Rhodes 2011</a>; <a href="https://arxiv.org/abs/2303.08749" target="_blank" rel="noopener noreferrer">Hirata et al. 2024</a>) solves for the coadd that best matches a chosen target PSF, so the core is compact and the wings are far fainter. Drizzle is the coaddition algorithm widely used by the community.</p>
+								</div>
+							</div>
+							<div class="rc-pair rc-pair-2 rc-reveal">
+								<figure class="rc-figure">
+									<a class="rc-card" href="stronglensing_imcom_drizzle.png"><img src="stronglensing_imcom_drizzle.png" alt="A strong gravitational lensing system coadded with IMCOM (left) and with Drizzle (right)" loading="lazy" /></a>
+								</figure>
+								<div>
+									<p>The same strong lensing system observed in H158, coadded with <b>IMCOM</b> (left) and with <b>Drizzle</b> (right).</p>
+								</div>
+							</div>
+						</div>
+					</section>
+
+				<!-- ⑥ SlimFarmer (graphite) -->
+					<section class="rc-band graphite" id="slimfarmer">
+						<div class="rc-wide">
+							<div class="rc-head rc-reveal">
+								<h2>SlimFarmer first look</h2>
+								<p class="rc-sub">A first-look multi-band catalog of 313,208 sources in EDFS, measured jointly from Rubin and Roman imaging with <a href="https://arxiv.org/abs/2607.09849" target="_blank" rel="noopener noreferrer">SlimFarmer</a>, a model-fitting photometry pipeline I built for Roman (To et al. 2026).</p>
+							</div>
+							<figure class="rc-figure rc-reveal">
+								<a class="rc-card" href="firstlook_overview.png"><img src="firstlook_overview.png" alt="SLIMFARMER EDFS catalog: sky positions of 313,208 sources and magnitude histograms in Rubin g r i z y and Roman J H" loading="lazy" /></a>
+								<figcaption><b>313,208 sources in EDFS.</b> Left: positions of every catalog source on the sky. Right: the distribution of magnitudes in each band, Rubin <i>g, r, i, z, y</i> (blue) and Roman <i>J, H</i> (red).</figcaption>
+							</figure>
+							<p class="rc-more"><a href="https://arxiv.org/abs/2607.09849" target="_blank" rel="noopener noreferrer">Read the SLIMFARMER paper on arXiv &rsaquo;</a></p>
+						</div>
+					</section>
+
+				<!-- Footer / Contact -->
+					<footer id="footer">
+						<div id="contact">
+							<p>These data are made using HLIS-PIT's pipeline</p>
+							<ul class="icons">
+								<li><a href="mailto:chunhaoto@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+								<li><a href="https://github.com/chto" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							</ul>
+							<ul class="copyright">
+								<li>&copy; Chun-Hao To</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+							</ul>
+						</div>
+					</footer>
+
+			</div>
+
+			<div class="rc-lightbox" id="lightbox"><img alt="" /></div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/openseadragon.min.js"></script>
+			<script>
+				var viewer = OpenSeadragon({
+					element: document.getElementById('osd'),
+					// Inline copy of mosaic/mosaic.dzi, so the viewer also works when the page
+					// is opened straight from disk (browsers block reading the .dzi via file://).
+					tileSources: { Image: {
+						xmlns: 'http://schemas.microsoft.com/deepzoom/2008',
+						Url: 'mosaic/mosaic_files/', Format: 'jpg', Overlap: '1', TileSize: '510',
+						Size: { Width: '44130', Height: '39829' }
+					} },
+					prefixUrl: 'https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/',
+					showNavigator: true,
+					navigatorPosition: 'TOP_RIGHT',
+					navigatorBackground: '#05070c',
+					maxZoomPixelRatio: 3,
+					visibilityRatio: 0.6,
+					animationTime: 0.8,
+					gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
+					gestureSettingsTouch: { pinchRotate: false }
+				});
+				// The tiled canvas has wide empty margins; open (and "home") on the
+				// region that actually has data. Viewport units: image width = 1.
+				var DATA_BOUNDS = new OpenSeadragon.Rect(0.15, 0.19, 0.71, 0.45);
+				viewer.viewport.getHomeBounds = function () { return DATA_BOUNDS.clone(); };
+				viewer.addHandler('open', function () { viewer.viewport.goHome(true); });
+
+				// Grow the footprint iframe to its content height, so it has no inner scrollbar.
+				(function () {
+					var frame = document.getElementById('footprint-frame');
+					function setHeight(h) { if (h > 0) frame.style.height = Math.ceil(h) + 'px'; }
+					window.addEventListener('message', function (e) {
+						if (e.source === frame.contentWindow && e.data && e.data.type === 'rc-height') setHeight(e.data.height);
+					});
+					function measure() {   // same-origin (http) only; file:// falls back to the message above
+						try { setHeight(frame.contentDocument.body.getBoundingClientRect().height); } catch (err) {}
+					}
+					frame.addEventListener('load', measure);
+					window.addEventListener('resize', function () { setTimeout(measure, 100); });
+				})();
+
+				// Fade sections up as they scroll into view.
+				(function () {
+					var els = document.querySelectorAll('.rc-reveal');
+					if (!('IntersectionObserver' in window)) {
+						els.forEach(function (el) { el.classList.add('in'); }); return;
+					}
+					var io = new IntersectionObserver(function (entries) {
+						entries.forEach(function (e) {
+							if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+						});
+					}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+					els.forEach(function (el) { io.observe(el); });
+				})();
+
+				// Click-to-enlarge for figures.
+				(function () {
+					var box = document.getElementById('lightbox'), img = box.querySelector('img');
+					document.querySelectorAll('.rc-figure a.rc-card').forEach(function (a) {
+						a.addEventListener('click', function (e) {
+							e.preventDefault(); img.src = a.getAttribute('href'); box.classList.add('open');
+						});
+					});
+					box.addEventListener('click', function () { box.classList.remove('open'); img.src = ''; });
+					document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.click(); });
+				})();
+			</script>
+
+	</body>
+</html>
