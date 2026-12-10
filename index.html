@@ -23,6 +23,20 @@
 			gtag('js', new Date());
 			gtag('config', 'G-7Y6H309XV8');
 		</script>
+		<style>
+			/* Carina Nebula (Roman WFI, NASA/STScI) as the fixed background of the whole page,
+			   replacing the CSS star field. The script at the end of the page keeps the bubble
+			   centred on the portrait when the page is at the top. */
+			.sky {
+				background-color: #05070c;
+				background-image: linear-gradient(rgba(5, 7, 12, 0.35), rgba(5, 7, 12, 0.35)), url("assets/images/carina.jpg");
+				background-repeat: no-repeat;
+				background-size: cover;
+				background-position: center 58%;
+			}
+			.sky .stars, .sky .stars1, .sky .stars2, .sky .shooting-stars { display: none; }
+			#banner .content header h2, #banner .content header p { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
+		</style>
 	</head>
 	<body class="landing is-preload">
 
@@ -409,5 +423,37 @@
 				});
 			</script>
 
+		<script>
+			// Keep the centre of the Carina bubble behind the portrait's head (as seen with the
+			// page scrolled to the top). The image is fixed, so it stays put while scrolling.
+			(function () {
+				var IMG_W = 3000, IMG_H = 2152;   // assets/images/carina.jpg
+				var AX = 0.46, AY = 0.585;        // bubble centre, as a fraction of the image
+				var HEAD_Y = 0.38;                // head height within the round portrait
+				var sky = document.querySelector('.sky');
+				var face = document.querySelector('#banner .content .image');
+				if (!sky || !face) return;
+				var lastW = 0;
+				function place(force) {
+					var vw = sky.clientWidth, vh = sky.clientHeight;
+					// phones resize the viewport when the address bar hides; only redo on width changes
+					if (!force && vw === lastW) return;
+					lastW = vw;
+					var f = face.getBoundingClientRect();
+					var tx = f.left + f.width / 2;
+					var ty = Math.min(f.top + window.pageYOffset + f.height * HEAD_Y, vh * 0.8);
+					// smallest scale that still covers the viewport with the anchor at (tx, ty)
+					var s = 1.15 * Math.max(vw / IMG_W, vh / IMG_H,
+						tx / (AX * IMG_W), (vw - tx) / ((1 - AX) * IMG_W),
+						ty / (AY * IMG_H), (vh - ty) / ((1 - AY) * IMG_H));
+					var w = IMG_W * s, h = IMG_H * s;
+					sky.style.backgroundSize = 'auto, ' + w.toFixed(0) + 'px ' + h.toFixed(0) + 'px';
+					sky.style.backgroundPosition = '0 0, ' + (tx - AX * w).toFixed(0) + 'px ' + (ty - AY * h).toFixed(0) + 'px';
+				}
+				window.addEventListener('load', function () { place(true); });
+				window.addEventListener('resize', function () { place(false); });
+				place(true);
+			})();
+		</script>
 	</body>
 </html>
