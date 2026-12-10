@@ -144,6 +144,29 @@ html.embedded #map-container { flex:none; aspect-ratio:2 / 1; }
   #tooltip { max-width:calc(100vw - 24px); }
   html.embedded #map-container { aspect-ratio:auto; height:62vw; min-height:220px; }
 }
+/* == phone layout == */
+#ctrl-toggle { display:none; }
+@media (max-width: 600px) {
+  /* Controls: only "Color by" until "More options" is tapped */
+  #ctrl-toggle { display:inline-block; margin-left:auto; }
+  #header.collapsed > .ctrl ~ .ctrl { display:none; }
+  #header > .ctrl:first-of-type { flex-wrap:wrap; }
+  /* Scrolling page with the map at its natural 2:1 shape (standalone and embedded) */
+  html, body, html.embedded, html.embedded body { height:auto; overflow:visible; }
+  #map-container, html.embedded #map-container { flex:none; height:auto; min-height:0; aspect-ratio:auto; }
+  #map-container svg { height:auto; aspect-ratio:2 / 1; }
+  /* Timeline caption above the chart so the chart gets the full width */
+  #timeline-wrap { flex-direction:column; align-items:stretch; gap:2px; padding-top:6px; }
+  #tl-caption { width:auto; }
+  #timeline { flex:none; width:100%; height:62px; }
+}
+/* Horizontal colour bar under the map (phones) */
+#colorbar-container.horiz { position:static; transform:none; margin:4px 14px 12px; padding:0;
+  background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; border-radius:0; }
+#colorbar-container.horiz > div { flex-direction:column-reverse !important; align-items:stretch !important; gap:3px !important; }
+#colorbar-container.horiz #cb-title { text-align:left; font-size:12px; margin-bottom:4px; max-width:none; }
+#colorbar-container.horiz #colorbar-canvas { width:100%; height:10px; }
+#colorbar-container.horiz #cb-labels { width:auto; height:15px; }
 </style>
 </head>
 <body>
@@ -716,6 +739,27 @@ function updateColors() {
 }
 
 function drawColorbar(vmin, vmax, label, fmt, useLog) {
+  window._cbLast = [vmin, vmax, label, fmt, useLog];
+  const cbBox = document.getElementById("colorbar-container");
+  const horiz = !!(window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
+  cbBox.classList.toggle("horiz", horiz);
+  if (horiz) {
+    const c = document.getElementById("colorbar-canvas"), cx = c.getContext("2d");
+    c.width = 220; c.height = 1;
+    for (let x = 0; x < 220; x++) { cx.fillStyle = colormap(x/219); cx.fillRect(x, 0, 1, 1); }
+    document.getElementById("cb-title").textContent = label;
+    const lab = document.getElementById("cb-labels");
+    lab.innerHTML = "";
+    for (let i = 0; i <= 4; i++) {
+      const frac = i/4, v = vmin + frac*(vmax - vmin);
+      const el = document.createElement("div");
+      const tx = i === 0 ? "0" : i === 4 ? "-100%" : "-50%";
+      el.style.cssText = `position:absolute; top:0; left:${frac*100}%; transform:translateX(${tx}); font-size:11px; color:#1d1d1f; font-variant-numeric:tabular-nums; white-space:nowrap;`;
+      el.textContent = useLog ? Number(Math.pow(10, v)).toPrecision(3) : v.toFixed(fmt);
+      lab.appendChild(el);
+    }
+    return;
+  }
   const canvas = document.getElementById("colorbar-canvas");
   const ctx = canvas.getContext("2d");
   canvas.width = 24; canvas.height = 220;
@@ -960,6 +1004,25 @@ applyView();
   window.addEventListener('load', send);
   if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
   else window.addEventListener('resize', send);
+})();
+</script>
+<script>
+/* == phone layout == : collapsible controls and colour-bar orientation */
+(function () {
+  const h = document.getElementById("header"), first = h && h.querySelector(".ctrl");
+  if (first) {
+    const b = document.createElement("button");
+    b.id = "ctrl-toggle"; b.type = "button";
+    const txt = () => { b.textContent = h.classList.contains("collapsed") ? "More options ▾" : "Fewer options ▴"; };
+    h.classList.add("collapsed"); txt();
+    b.addEventListener("click", () => { h.classList.toggle("collapsed"); txt(); });
+    first.appendChild(b);
+  }
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(max-width: 600px)");
+    const redo = () => { if (window._cbLast) drawColorbar.apply(null, window._cbLast); };
+    if (mq.addEventListener) mq.addEventListener("change", redo); else if (mq.addListener) mq.addListener(redo);
+  }
 })();
 </script>
 </body>
