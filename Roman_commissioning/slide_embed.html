@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Roman WFI Commissioning Footprint (L1)</title>
+<!--
+  Scaled embed for slide decks. Put this file next to roman_comm_footprint_L1.html
+  and use its URL as the iframe source:
+    https://chunhaoto.com/Roman_commissioning/slide_embed.html
+
+  Optional URL parameters:
+    w=1400   Width in px that the page lays out at before it is scaled to fit the frame.
+             Smaller values give larger text and controls relative to the map.
+             Values of 600 or less are raised to 601 to stay out of the phone layout.
+    src=...  Another page in this folder that posts 'rc-height' messages
+             (default: roman_comm_footprint_L1.html).
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  #page { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<iframe id="page" title="Roman WFI Commissioning Footprint (L1)"></iframe>
+<script>
+(function () {
+  const q = new URLSearchParams(location.search);
+  const V = Math.max(601, parseInt(q.get('w'), 10) || 1400);
+  const src = /^[\w.-]+\.html$/.test(q.get('src') || '') ? q.get('src') : 'roman_comm_footprint_L1.html';
+  const page = document.getElementById('page');
+  let h = Math.round(V * 0.66);  // placeholder until the page reports its height
+
+  // Scale the page uniformly so all of it fits the frame, centred (like object-fit: contain).
+  function fit() {
+    const W = window.innerWidth, H = window.innerHeight;
+    if (!W || !H) return;  // frame not laid out yet; a resize event will follow
+    const s = Math.min(W / V, H / h);
+    page.style.width = V + 'px';
+    page.style.height = h + 'px';
+    page.style.transform =
+      'translate(' + (W - V * s) / 2 + 'px,' + (H - h * s) / 2 + 'px) scale(' + s + ')';
+  }
+
+  // When framed, the page posts its content height on load and whenever it changes
+  // (e.g. switching tabs). Size the frame to it, then rescale.
+  window.addEventListener('message', function (e) {
+    if (e.source === page.contentWindow && e.data && e.data.type === 'rc-height' && e.data.height > 0) {
+      h = e.data.height;
+      fit();
+    }
+  });
+  window.addEventListener('resize', fit);
+  fit();
+  page.src = src;
+})();
+</script>
+</body>
+</html>
