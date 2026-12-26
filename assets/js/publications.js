@@ -213,9 +213,8 @@ async function initList() {
     try {
         allPapers = await fetchPapers();
     } catch (e) {
-        listEl.innerHTML =
-            `<div class="pub-error">Could not load publications. ` +
-            `<a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22To%2C%20Chun-Hao%22" target="_blank">View on ADS</a></div>`;
+        // Keep the HTML selection available if the full catalog cannot load.
+        statsEl.textContent = 'Selected publications by Chun-Hao To. See ADS for the full list.';
         console.error(e);
         return;
     }
@@ -233,6 +232,7 @@ async function initList() {
     if (urlTopic) statsEl.textContent =
         `${allPapers.filter(p => categorizePaper(p) === urlTopic).length} of ${allPapers.length} publications — ${urlTopic}`;
 
+    searchEl.disabled = false;
     searchEl.addEventListener('input', applyFilters);
 }
 

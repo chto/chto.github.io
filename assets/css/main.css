@@ -163,7 +163,7 @@ input, select, textarea {
 		margin: 0 0 2em 0;
 	}
 
-	h1, h2, h3, h4, h5, h6 {
+	h1, h2, h3, h4, h5, h6, .site-name {
 		color: #fff;
 		font-weight: 800;
 		letter-spacing: 0.225em;
@@ -172,19 +172,19 @@ input, select, textarea {
 		text-transform: uppercase;
 	}
 
-		h1 a, h2 a, h3 a, h4 a, h5 a, h6 a {
+		h1 a, h2 a, h3 a, h4 a, h5 a, h6 a, .site-name a {
 			color: inherit;
 			text-decoration: none;
 		}
 
-	h2 {
+	h1, h2 {
 		font-size: 1.35em;
 		line-height: 1.75em;
 	}
 
 		@media screen and (max-width: 736px) {
 
-			h2 {
+			h1, h2 {
 				font-size: 1.1em;
 				line-height: 1.65em;
 			}
@@ -3469,7 +3469,7 @@ input, select, textarea {
 		z-index: 10000;
 	}
 
-		#header h1 {
+		#header :is(.site-name, h1) {
 			-moz-transition: opacity 0.2s ease;
 			-webkit-transition: opacity 0.2s ease;
 			-ms-transition: opacity 0.2s ease;
@@ -3481,7 +3481,7 @@ input, select, textarea {
 			top: 0;
 		}
 
-			#header h1 a {
+			#header :is(.site-name, h1) a {
 				border: 0;
 				display: block;
 				height: inherit;
@@ -3490,7 +3490,7 @@ input, select, textarea {
 
 				@media screen and (max-width: 736px) {
 
-					#header h1 a {
+					#header :is(.site-name, h1) a {
 						font-size: 0.8em;
 					}
 
@@ -3570,7 +3570,7 @@ input, select, textarea {
 			background: transparent;
 		}
 
-			#header.alt h1 {
+			#header.alt :is(.site-name, h1) {
 				pointer-events: none;
 				opacity: 0;
 			}
@@ -3598,7 +3598,7 @@ input, select, textarea {
 		text-align: center;
 	}
 
-		#banner h2 {
+		#banner :is(h1, h2) {
 			-moz-transform: scale(1);
 			-webkit-transform: scale(1);
 			-ms-transform: scale(1);
@@ -3615,7 +3615,7 @@ input, select, textarea {
 			z-index: 1;
 		}
 
-			#banner h2:before, #banner h2:after {
+			#banner :is(h1, h2):before, #banner :is(h1, h2):after {
 				-moz-transition: width 0.85s ease;
 				-webkit-transition: width 0.85s ease;
 				-ms-transition: width 0.85s ease;
@@ -3632,12 +3632,12 @@ input, select, textarea {
 				width: 100%;
 			}
 
-			#banner h2:before {
+			#banner :is(h1, h2):before {
 				top: 0;
 				left: 0;
 			}
 
-			#banner h2:after {
+			#banner :is(h1, h2):after {
 				bottom: 0;
 				right: 0;
 			}
@@ -3727,7 +3727,7 @@ input, select, textarea {
 				min-height: 0;
 			}
 
-				#banner h2 {
+				#banner :is(h1, h2) {
 					font-size: 1.25em;
 				}
 
@@ -3741,7 +3741,7 @@ input, select, textarea {
 
 		}
 
-	body.is-preload #banner h2 {
+	body.is-preload #banner :is(h1, h2) {
 		-moz-transform: scale(0.95);
 		-webkit-transform: scale(0.95);
 		-ms-transform: scale(0.95);
@@ -3749,7 +3749,7 @@ input, select, textarea {
 		opacity: 0;
 	}
 
-		body.is-preload #banner h2:before, body.is-preload #banner h2:after {
+		body.is-preload #banner :is(h1, h2):before, body.is-preload #banner :is(h1, h2):after {
 			width: 0;
 		}
 
@@ -4077,7 +4077,7 @@ input, select, textarea {
 		text-align: center;
 	}
 
-	.section-banner h2 {
+	.section-banner :is(h1, h2) {
 		white-space: nowrap;
 	}
 
@@ -4098,7 +4098,7 @@ input, select, textarea {
 		z-index: 1;
 	}
 
-	.section-banner h2 {
+	.section-banner :is(h1, h2) {
 		font-size: 1.75em;
 		letter-spacing: 0.2em;
 		color: #fff;
@@ -4181,4 +4181,4 @@ input, select, textarea {
 			text-align: left !important;
 		}
 	}
-.section-banner h2 { white-space: nowrap; }
+.section-banner :is(h1, h2) { white-space: nowrap; }

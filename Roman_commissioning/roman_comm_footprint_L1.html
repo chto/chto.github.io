@@ -4,7 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if (window.parent !== window) document.documentElement.classList.add('embedded');</script>
-<title>Roman WFI Commissioning Footprint (L1)</title>
+<title>Roman WFI Commissioning Footprint (L1) | Chun-Hao To</title>
+<meta name="description" content="Explore Roman WFI Commissioning Footprint (L1) data on an interactive sky map. Select Roman Space Telescope exposures by program, date, or filter." />
+<meta name="author" content="Chun-Hao To" />
+<link rel="canonical" href="https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L1.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Chun-Hao To" />
+<meta property="og:url" content="https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L1.html" />
+<meta property="og:title" content="Roman WFI Commissioning Footprint (L1) | Chun-Hao To" />
+<meta property="og:description" content="Explore Roman WFI Commissioning Footprint (L1) data on an interactive sky map. Select Roman Space Telescope exposures by program, date, or filter." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L1.html#page",
+  "url": "https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L1.html",
+  "name": "Roman WFI Commissioning Footprint (L1) | Chun-Hao To",
+  "description": "Explore Roman WFI Commissioning Footprint (L1) data on an interactive sky map. Select Roman Space Telescope exposures by program, date, or filter.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://chunhaoto.com/#website"
+  },
+  "author": {
+    "@id": "https://chunhaoto.com/#person",
+    "@type": "Person",
+    "name": "Chun-Hao To",
+    "url": "https://chunhaoto.com/"
+  }
+}
+</script>
 <style>
 /* == site styling (embed_patch.py) == */
 /* Styled to match the Roman Commissioning page (chunhaoto.com). */
@@ -226,7 +254,7 @@ html.embedded #cal-table-wrap { overflow:visible; }
 <div id="header">
   <h1>Roman WFI Commissioning Footprint (L1)</h1>
   <div class="ctrl">
-    <label>Color by:</label>
+    <label for="color-qty">Color by:</label>
     <select id="color-qty">
       <option value="n" selected>N exposures</option>
       <option value="t">Total exposure time (s)</option>
@@ -235,10 +263,10 @@ html.embedded #cal-table-wrap { overflow:visible; }
     </select>
     <label><input type="checkbox" id="log-scale"> log</label>
   </div>
-  <div class="ctrl"><label>Program:</label><select id="sel-prog"></select></div>
-  <div class="ctrl"><label>Exp. type:</label><select id="sel-etype"></select></div>
-  <div class="ctrl"><label>Filter:</label><select id="sel-filt"></select></div>
-  <div class="ctrl"><label>Dither:</label><select id="sel-dith"></select></div>
+  <div class="ctrl"><label for="sel-prog">Program:</label><select id="sel-prog"></select></div>
+  <div class="ctrl"><label for="sel-etype">Exp. type:</label><select id="sel-etype"></select></div>
+  <div class="ctrl"><label for="sel-filt">Filter:</label><select id="sel-filt"></select></div>
+  <div class="ctrl"><label for="sel-dith">Dither:</label><select id="sel-dith"></select></div>
   <div class="ctrl" id="time-ctrl"><label>UTC from</label><input type="datetime-local" id="t-from" step="3600">
     <label>to</label><input type="datetime-local" id="t-to" step="3600"><button id="t-all-btn">All dates</button></div>
   <div class="ctrl">
@@ -277,7 +305,7 @@ html.embedded #cal-table-wrap { overflow:visible; }
 
 <div id="cal-view">
   <div id="cal-ctrls">
-    <div class="ctrl"><label>Program:</label><select id="cal-prog"></select></div>
+    <div class="ctrl"><label for="sel-prog">Program:</label><select id="cal-prog"></select></div>
     <div class="ctrl"><label>Type:</label><select id="cal-type"></select></div>
     <div class="ctrl"><label>MA table:</label><select id="cal-ma"></select></div>
     <div class="ctrl"><label>Resultants:</label><select id="cal-nres"></select></div>
@@ -307,7 +335,7 @@ html.embedded #cal-table-wrap { overflow:visible; }
 </div>
 
 <div id="map-container">
-  <svg id="map"></svg>
+  <svg id="map" role="img" aria-label="Sky coverage of Roman Wide Field Instrument commissioning exposures"></svg>
   <div id="tooltip"></div>
   <div id="colorbar-container">
     <div id="cb-title"></div>

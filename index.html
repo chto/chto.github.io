@@ -4,16 +4,95 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
 	<head>
-		<title>Chun-Hao To</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="Chun-Hao To - Astrophysicist / Schmidt AI in Science Fellow at the University of Chicago" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Chun-Hao To | Astrophysicist at the University of Chicago</title>
+		<meta name="description" content="Chun-Hao To studies dark matter, dark energy, and galaxy formation using weak gravitational lensing, galaxy clustering, and the abundance of galaxy clusters." />
+		<meta name="author" content="Chun-Hao To" />
+		<link rel="canonical" href="https://chunhaoto.com/" />
+		<meta property="og:type" content="profile" />
+		<meta property="og:site_name" content="Chun-Hao To" />
+		<meta property="og:url" content="https://chunhaoto.com/" />
+		<meta property="og:title" content="Chun-Hao To | Astrophysicist at the University of Chicago" />
+		<meta property="og:description" content="Chun-Hao To studies dark matter, dark energy, and galaxy formation using weak gravitational lensing, galaxy clustering, and the abundance of galaxy clusters." />
+		<meta property="og:image" content="https://chunhaoto.com/assets/images/to.87.png" />
+		<meta property="og:image:alt" content="Chun-Hao To, astrophysicist at the University of Chicago" />
+		<meta property="og:image:width" content="400" />
+		<meta property="og:image:height" content="533" />
+		<meta name="twitter:card" content="summary" />
+		<script type="application/ld+json">
+		{
+		  "@context": "https://schema.org",
+		  "@graph": [
+		    {
+		      "@type": "WebSite",
+		      "@id": "https://chunhaoto.com/#website",
+		      "url": "https://chunhaoto.com/",
+		      "name": "Chun-Hao To",
+		      "inLanguage": "en",
+		      "publisher": {
+		        "@id": "https://chunhaoto.com/#person"
+		      }
+		    },
+		    {
+		      "@type": "Person",
+		      "@id": "https://chunhaoto.com/#person",
+		      "name": "Chun-Hao To",
+		      "givenName": "Chun-Hao",
+		      "familyName": "To",
+		      "url": "https://chunhaoto.com/",
+		      "image": "https://chunhaoto.com/assets/images/to.87.png",
+		      "jobTitle": [
+		        "Astrophysicist",
+		        "Schmidt AI in Science Fellow"
+		      ],
+		      "affiliation": {
+		        "@type": "CollegeOrUniversity",
+		        "name": "University of Chicago",
+		        "url": "https://www.uchicago.edu/"
+		      },
+		      "sameAs": [
+		        "https://astrophysics.uchicago.edu/people/profile/chun-hao-to/",
+		        "https://github.com/chto",
+		        "https://slides.com/chun-haoto"
+		      ],
+		      "knowsAbout": [
+		        "Observational cosmology",
+		        "Weak gravitational lensing",
+		        "Galaxy clusters",
+		        "Galaxy formation",
+		        "Dark matter",
+		        "Dark energy"
+		      ]
+		    },
+		    {
+		      "@type": "ProfilePage",
+		      "@id": "https://chunhaoto.com/#page",
+		      "url": "https://chunhaoto.com/",
+		      "name": "Chun-Hao To | Astrophysicist at the University of Chicago",
+		      "description": "Chun-Hao To studies dark matter, dark energy, and galaxy formation using weak gravitational lensing, galaxy clustering, and the abundance of galaxy clusters.",
+		      "inLanguage": "en",
+		      "isPartOf": {
+		        "@id": "https://chunhaoto.com/#website"
+		      },
+		      "author": {
+		        "@id": "https://chunhaoto.com/#person"
+		      },
+		      "image": "https://chunhaoto.com/assets/images/to.87.png",
+		      "mainEntity": {
+		        "@id": "https://chunhaoto.com/#person"
+		      }
+		    }
+		  ]
+		}
+		</script>
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/stars.css" />
 		<link rel="stylesheet" href="assets/css/publications.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<link rel="stylesheet" href="assets/css/research.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /><style>.pub-overview { display: none; }</style></noscript>
 
 		<!-- Google Analytics -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-7Y6H309XV8"></script>
@@ -35,7 +114,12 @@
 				background-position: center 58%;
 			}
 			.sky .stars, .sky .stars1, .sky .stars2, .sky .shooting-stars { display: none; }
-			#banner .content header h2, #banner .content header p { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
+			#banner .content header h1, #banner .content header p { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
+			@media screen and (max-width: 520px) {
+				#mentoring h2 { white-space: normal; text-wrap: balance; }
+				.pub-right-col { min-width: min(100%, 300px); }
+				.pub-stat-number { font-size: min(2em, 6vw); }
+			}
 		</style>
 	</head>
 	<body class="landing is-preload">
@@ -54,8 +138,8 @@
 
 				<!-- Header -->
 					<header id="header" class="alt">
-						<h1><a href="index.html">Chun-Hao To</a></h1>
-						<nav id="nav">
+						<div class="site-name"><a href="index.html">Chun-Hao To</a></div>
+						<nav id="nav" aria-label="Main navigation">
 							<ul>
 								<li class="special">
 									<a href="#menu" class="menuToggle"><span>Menu</span></a>
@@ -67,7 +151,7 @@
 											<li><a href="#publications" class="scrolly">Publications</a></li>
 											<li><a href="#mentoring" class="scrolly">Mentoring &amp; Outreach</a></li>
 											<li><a href="#presentations" class="scrolly">Presentations</a></li>
-											<li><a href="assets/docs/Chun_Hao_To_CV.pdf" target="_blank">CV</a></li>
+											<li><a href="assets/docs/Chun_Hao_To_CV.pdf" target="_blank" rel="noopener">CV</a></li>
 											<li><a href="interactive.html">Interactive</a></li>
 										</ul>
 									</div>
@@ -76,16 +160,18 @@
 						</nav>
 					</header>
 
+			<main>
+
 				<!-- Front Page Banner -->
 					<section id="banner">
 						<div class="content">
 							<header>
-								<h2>Chun-Hao To</h2>
+								<h1>Chun-Hao To</h1>
 								<p>Astrophysicist<br />
 								Schmidt AI in Science Fellow<br />
 								@ University of Chicago</p>
 							</header>
-							<span class="image"><img src="assets/images/to.87.png" alt="Chun-Hao To" /></span>
+							<span class="image"><img src="assets/images/to.87.png" alt="Chun-Hao To" width="400" height="533" fetchpriority="high" /></span>
 						</div>
 						<a href="#about" class="more scrolly">Learn More</a>
 					</section>
@@ -96,8 +182,8 @@
 							<header class="major">
 								<h2>About Me</h2>
 								<p>I am an astrophysicist and a Schmidt AI fellow at <a href="https://astrophysics.uchicago.edu/people/profile/chun-hao-to/">the University of Chicago</a>.</p>
-								<p>My main research interests are studying how structure grows in the universe, how structure growth affects galaxy's evolution, and how to use galaxy as a probe of the nature of dark energy and dark matter. I use dark matter simulations, empirical models of galaxy-halo connections, theory, and deep survey data to tackle these questions.</p>
-								<p><b>New:</b> Recently, I had the privilege to participating in the commissioning of the Roman Space Telescope. See some of the highlights below.  </p>
+								<p>I use large imaging surveys to probe fundamental physics, motivated by two questions. What is the nature of dark matter and dark energy? What physical processes link the evolution of galaxies to the growth of cosmic structure?</p>
+								<p><b>New:</b> Recently, I had the privilege of participating in the commissioning of the Roman Space Telescope. See some of the highlights below.  </p>
 								<ul class="actions special"><li><a href="Roman_commissioning/" class="button primary">Roman Commissioning</a></li></ul>
 								<p>While I am not doing research, I enjoy playing badminton and biking.</p>
 								<p>Contact: chunhaoto (at) gmail.com</p>
@@ -126,144 +212,134 @@
 						</div>
 					</section>
 
-				<!-- Research Content -->
+				<!-- Research Content (styles: assets/css/research.css) -->
 					<section id="research-content" class="wrapper alt style2">
-						<section class="spotlight">
-							<div class="image"><img src="assets/images/Roman.png" alt="Roman Space Telescope" /></div><div class="content">
-								<h2>Cosmology with the Roman<br />Space Telescope</h2>
-                        <style>
-    .roman-key {
-        color: #7cc4e8;
-        font-weight: 600;
-    }
+						<div class="research">
 
-    .roman-technical {
-        color: #9a96a0;
-    }
-</style>
+							<div class="rs-overview">
+								<p>My primary tool is <strong>weak gravitational lensing</strong>, the subtle distortion of distant galaxy shapes by intervening matter. I use it to map the matter around galaxies and clusters&nbsp;<a href="#theme-galaxies" class="rs-1 scrolly">(Theme 1)</a> and trace the growth of large-scale structure over cosmic time&nbsp;<a href="#theme-cosmology" class="rs-2 scrolly">(Theme 2)</a>.</p>
+								<nav aria-label="Research themes and shared methods">
+									<a href="#theme-galaxies" class="rs-1 scrolly">
+										<span class="rs-label">Theme 1</span>
+										<strong>The co-evolution of galaxies and cosmic structure</strong>
+										<span>How do galaxies grow within dark matter halos and, in turn, reshape the matter around them?</span>
+									</a>
+									<a href="#theme-cosmology" class="rs-2 scrolly">
+										<span class="rs-label">Theme 2</span>
+										<strong>Probing dark energy and gravity with lensing surveys</strong>
+										<span>Given the measured expansion history of the Universe, does cosmic structure grow as general relativity predicts?</span>
+									</a>
+									<a href="#theme-tools" class="rs-0 scrolly">
+										<span class="rs-methods-title">
+											<span class="rs-label">Shared methods</span>
+											<strong>Computational and Statistical Techniques</strong>
+										</span>
+										<span>I develop statistical and machine learning methods to test predictions from theory and simulations against survey data.</span>
+									</a>
+								</nav>
+							</div>
 
-<p>
-    I am deeply involved in the Roman High Latitude Imaging Survey Project
-    Infrastructure Team (HLIS-PIT). I currently serve as the
-    <span class="roman-key">Catalog and Statistics (CAS) working group chair</span>
-    and also lead the development of a
-    <span class="roman-key">photometric redshift estimation pipeline</span>
-    through the self-organizing map algorithm. In addition, I am developing
-    <span class="roman-key">SlimFarmer</span>, a photometric measurement
-    pipeline tailored to the unique challenges of space-based imaging with Roman.
-    <span class="roman-technical">
-        Unlike ground-based surveys, Roman faces significant correlated
-        1/f noise across pixels. Even after standard mitigation schemes
-        adopted in JWST, photometric errors can be underestimated by
-        factors of a few.
-    </span>
-</p>
+							<section class="rs-theme rs-1" id="theme-galaxies">
+								<header>
+									<span class="rs-label">Theme 1</span>
+									<h3>The co-evolution of galaxies and cosmic structure</h3>
+								</header>
+								<article class="rs-topic">
+									<h4>Galaxy&ndash;halo connection</h4>
+									<figure>
+										<a href="assets/images/decade.png" target="_blank" rel="noopener" title="Open full-size figure"><img src="assets/images/decade.png" width="1482" height="987" alt="Weak lensing signal against distance from the center, for galaxy clusters and for faint galaxies" loading="lazy" /></a>
+										<figcaption>Weak lensing around DECADE clusters (orange) and faint galaxies (blue). Our catalog includes lensing profiles for about 42,000 clusters.</figcaption>
+									</figure>
+									<p>The <span class="key">stellar mass–halo mass relation</span> traces how efficiently galaxies form stars within dark matter halos. Its shape and scatter probe reionization and stellar feedback in low-mass halos and AGN feedback in high-mass halos. Yet the relation remains poorly constrained at both ends. At high masses, I measured the conditional luminosity functions of red central and satellite galaxies in <span class="key">SDSS clusters</span>. At low masses, I led the first weak-lensing detection around <span class="key">spectroscopically selected dwarf galaxies</span>.</p>
+									<ul class="actions fixed">
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...897...15T/abstract" class="button" title="Galaxies in SDSS clusters (To et al. 2020)" aria-label="Paper 1, Galaxies in SDSS clusters (To et al. 2020)" target="_blank" rel="noopener noreferrer">Paper 1</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2026PhRvD.114b3040T/abstract" class="button" title="Weak lensing around dwarf galaxies (To et al. 2026)" aria-label="Paper 2, Weak lensing around dwarf galaxies (To et al. 2026)" target="_blank" rel="noopener noreferrer">Paper 2</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv261024104A/abstract" class="button" title="DECADE cluster catalog (Anbajagane, To et al. 2026)" aria-label="Paper 3, DECADE cluster catalog (Anbajagane, To et al. 2026)" target="_blank" rel="noopener noreferrer">Paper 3</a></li>
+									</ul>
+								</article>
+								<article class="rs-topic">
+									<h4>Baryonic feedback</h4>
+									<figure>
+										<a href="assets/images/Feedback.png" target="_blank" rel="noopener" title="Open full-size figure"><img src="assets/images/Feedback.png" width="1052" height="1014" alt="Ratio of the matter power spectrum with feedback to one with dark matter only, falling below one on small scales" loading="lazy" /></a>
+										<figcaption>Feedback suppresses structure on small scales. Our result is in gold.</figcaption>
+									</figure>
+									<p>Stellar and AGN feedback redistribute gas over one to several virial radii, affecting weak lensing on scales where Roman has the highest signal-to-noise. I developed a <span class="key">differentiable framework</span> to constrain the impact of feedback on the matter power spectrum using cluster mass–tSZ scaling relations. Nihar Dalal, a student I mentored, applied this framework to <span class="key">ACT clusters</span> with DES weak lensing mass calibration.</p>
+									<ul class="actions fixed">
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2024JCAP...07..037T/abstract" class="button" title="Feedback framework (To et al. 2024)" aria-label="Paper 1, Feedback framework (To et al. 2024)" target="_blank" rel="noopener noreferrer">Paper 1</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2026JCAP...03..036D/abstract" class="button" title="ACT clusters with DES lensing (Dalal, To et al. 2026)" aria-label="Paper 2, ACT clusters with DES lensing (Dalal, To et al. 2026)" target="_blank" rel="noopener noreferrer">Paper 2</a></li>
+									</ul>
+								</article>
+							</section>
 
-<!-- <p>
-    <span class="roman-technical">
-        SlimFarmer performs source detection via SEP and multi-object model
-        fitting via Tractor, and supports forced Rubin photometry for joint
-        survey analyses. It also features empirical flux-uncertainty
-        corrections that account for correlated noise.
-    </span>
-    This pipeline is being developed for the Roman HLIS-PIT and will enable
-    precision photometry critical for Roman's
-    <span class="roman-key">weak lensing, galaxy clustering, and galaxy cluster science</span>.
-</p>
--->
-								<ul class="actions">
-                           <li><a href="Roman_commissioning/" class="button">Commissioning</a></li>
-                           <li><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260709849T/abstract" class="button">Read Paper 1</a></li>
-									<li><a href="https://roman-hlis-cosmology.caltech.edu/" target="_blank" rel="noopener noreferrer" class="button">HLIS PIT</a></li>
-								</ul>
-							</div>
-						</section>
-						<section class="spotlight">
-							<div class="image"><img src="assets/images/6x2pt_allcosmo_blind.png" alt="Multi-probe cluster cosmology" /></div><div class="content">
-								<h2>Multi-probe cosmology with galaxy surveys</h2>
-                        <p>
-    I develop and validate a framework
-    that <span class="roman-key"> treats galaxy clusters as part of the full large-scale structure  </span>
-    rather than as isolated objects. This approach not only enables precision
-    constraints from photometrically selected clusters, but also naturally
-    combines cluster information with other probes in wide imaging surveys.
-    I have led this analysis for
-    <span class="roman-key">DES Year 1 and Year 3</span>,
-    and am now leading the
-    <span class="roman-key">final DES multiprobe analysis</span>
-    combining clusters, galaxies, weak lensing, and Type Ia supernovae
-    to test <span class="roman-key">evolving dark energy</span>.
-</p>
-								<ul class="actions">
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2020arXiv200810757T/abstract" class="button">Read Paper 1</a></li>
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2021PhRvL.126n1301T/abstract" class="button">Read Paper 2</a></li>
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2025PhRvD.112f3537T/abstract" class="button">Read Paper 3</a></li>
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2025PhRvD.112h3535A/abstract" class="button">Read Paper 4</a></li>
-								</ul>
-							</div>
-						</section>
-						<section class="spotlight">
-							<div class="image"><img src="assets/images/Feedback.png" alt="Baryonic feedback" /></div><div class="content">
-								<h2>Baryonic feedback and<br />small-scale weak lensing</h2>
-                        <p>
-    Baryonic feedback from processes such as AGN activity and supernovae
-    redistributes matter on nonlinear scales and currently limits the
-    cosmological information we can extract from small-scale weak-lensing
-    measurements. 
-</p>
+							<section class="rs-theme rs-2" id="theme-cosmology">
+								<header>
+									<span class="rs-label">Theme 2</span>
+									<h3>Probing dark energy and gravity with lensing surveys</h3>
+								</header>
+								<article class="rs-topic rs-roman">
+									<h4>Preparation for Stage&nbsp;IV lensing&nbsp;cosmology</h4>
+									<figure>
+										<a href="assets/images/Roman.png" target="_blank" rel="noopener" title="Open the original simulation with its detection legend">
+											<span class="rs-survey-labels"><span>Rubin Y5</span><span>Roman Medium Tier</span></span>
+											<span class="rs-fields"><img src="assets/images/Roman.png" width="1992" height="876" alt="Simulated images of the same field. Rubin detects one source near the center where Roman resolves two galaxies." loading="lazy" /></span>
+										</a>
+										<figcaption> A simulated comparison of Roman and Rubin.</figcaption>
+									</figure>
+									<p>Roman cosmology requires well-characterized galaxy selection and redshift distributions across the survey. I co-chair the Catalog and Statistics working group for Roman’s High Latitude Imaging Survey and lead development of the <span class="key">photometric redshift pipeline</span>. I developed <span class="key">slimfarmer</span> for joint Roman–Rubin model-fitting photometry. My student Yufei Zhen and I use generative models to address the incompleteness of spectroscopic samples for redshift calibration.</p>
+									<ul class="actions fixed">
+										<li><a href="Roman_commissioning/" class="button" title="Roman commissioning highlights">Commissioning</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv260709849T/abstract" class="button" title="SlimFarmer photometry (To et al. 2026)" aria-label="Paper 1, SlimFarmer photometry (To et al. 2026)" target="_blank" rel="noopener noreferrer">Paper 1</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv261024066Z/abstract" class="button" title="Redshift calibration (Zhen, To et al. 2026)" aria-label="Paper 2, Redshift calibration (Zhen, To et al. 2026)" target="_blank" rel="noopener noreferrer">Paper 2</a></li>
+										<li><a href="https://roman-hlis-cosmology.caltech.edu/" class="button" title="Roman High Latitude Imaging Survey team" target="_blank" rel="noopener noreferrer">HLIS PIT</a></li>
+									</ul>
+									<aside class="rs-press" aria-label="Roman commissioning press coverage">
+										<span class="rs-label">In the news</span>
+										<a href="https://news.uchicago.edu/story/uchicago-scientists-participate-commissioning-roman-space-telescope" target="_blank" rel="noopener noreferrer" title="UChicago scientists participate in commissioning the Roman Space Telescope" aria-label="UChicago News (2026), UChicago scientists participate in commissioning the Roman Space Telescope">UChicago News (2026)</a>
+									</aside>
+								</article>
+								<article class="rs-topic">
+									<h4>Multi-probe cosmology</h4>
+									<figure>
+										<a href="assets/images/6x2pt_allcosmo_blind.png" target="_blank" rel="noopener" title="Open full-size figure"><img src="assets/images/6x2pt_allcosmo_blind.png" width="652" height="598" alt="Constraints on the matter density and the clustering of matter from several cluster analyses, compared with Planck" loading="lazy" /></a>
+										<figcaption>Constraints on the matter density (Ωₘ) and the amplitude of matter clustering (S₈) from our multi-probe analyses.</figcaption>
+									</figure>
+									<p>If dark energy evolves with time, it affects both cosmic expansion and the growth of structure. To measure this growth, I led the Dark Energy Survey’s Year 1 and Year 3 <span class="key">joint analyses of weak lensing, galaxy clustering, and cluster abundances</span>. We modeled astrophysical systematics consistently across all three probes. For the full six-year analysis, I developed the measurement and theory code and designed the unblinding plan. A student at the University of Arizona is now carrying out that plan. With Stage&nbsp;IV lensing surveys such as Roman and Rubin, this analysis will measure the growth of cosmic structure <a href="Roman_commissioning/#compare" title="Compare DES and Roman images of the same sky" aria-label="much more precisely (compare DES and Roman images of the same sky)">much more precisely</a>, which will shed light on the nature of dark matter and dark energy and help constrain the sum of neutrino masses.</p>
+									<ul class="actions fixed">
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2021MNRAS.502.4093T/abstract" class="button" title="Method and validation (To et al. 2021)" aria-label="Paper 1, Method and validation (To et al. 2021)" target="_blank" rel="noopener noreferrer">Paper 1</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2021PhRvL.126n1301T/abstract" class="button" title="DES Year 1 results (To et al. 2021)" aria-label="Paper 2, DES Year 1 results (To et al. 2021)" target="_blank" rel="noopener noreferrer">Paper 2</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2025PhRvD.112h3535A/abstract" class="button" title="DES Year 3 results (DES Collaboration 2025)" aria-label="Paper 3, DES Year 3 results (DES Collaboration 2025)" target="_blank" rel="noopener noreferrer">Paper 3</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2025PhRvD.112f3537T/abstract" class="button" title="Model for the final analysis (To et al. 2025)" aria-label="Paper 4, Model for the final analysis (To et al. 2025)" target="_blank" rel="noopener noreferrer">Paper 4</a></li>
+									</ul>
+									<aside class="rs-press" aria-label="Dark Energy Survey press coverage">
+										<span class="rs-label">In the news</span>
+										<a href="https://news.uchicago.edu/story/scientists-release-new-survey-biggest-objects-universe" target="_blank" rel="noopener noreferrer" title="Scientists release new survey of the biggest objects in the universe" aria-label="UChicago News (2025), Scientists release new survey of the biggest objects in the universe">UChicago News (2025)</a>
+										<a href="https://www6.slac.stanford.edu/news/2021-04-06-dark-energy-survey-physicists-open-new-window-dark-energy" target="_blank" rel="noopener noreferrer" title="Dark Energy Survey physicists open new window into dark energy" aria-label="SLAC (2021), Dark Energy Survey physicists open new window into dark energy">SLAC (2021)</a>
+										<a href="https://physics.aps.org/articles/v14/s44" target="_blank" rel="noopener noreferrer" title="A New View of the Universe’s Dark Side" aria-label="APS Physics (2021), A New View of the Universe’s Dark Side">APS Physics (2021)</a>
+									</aside>
+								</article>
+							</section>
 
-<p>
-    I developed a
-    <span class="roman-key">fully differentiable framework</span>
-    that links baryonic physics<span class="roman-technical">&mdash;encoded
-    in cluster mass&ndash;tSZ scaling relations&mdash;</span>to its impact
-    on the total matter distribution. A student I mentored, Nihar Dalal,
-    has applied this framework to ACT-detected clusters with DES weak-lensing
-    mass calibration, delivering the
-    <span class="roman-key">first observational constraint on baryonic feedback
-    from tSZ-selected clusters</span>.
-</p>
-								<ul class="actions">
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2024JCAP...03..037T/abstract" class="button">Read Paper 1</a></li>
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250704476D/abstract" class="button">Read Paper 2</a></li>
-								</ul>
-							</div>
-						</section>
-						<section class="spotlight">
-							<div class="image"><img src="assets/images/decade.png" alt="Galaxy-halo connection" /></div><div class="content">
-								<h2>Galaxy&ndash;halo connection<br />across mass scales</h2>
-                        <p>
-    I study the
-    <span class="roman-key">galaxy&ndash;halo connection across mass scales</span>
-    using <span class="roman-key"> weak gravitational lensing </span> with careful control of systematics.
-    At high halo masses, I have constrained the galaxy&ndash;halo connection
-    <span class="roman-key">using galaxy clusters in SDSS</span>.
-    At low masses, I use
-    <span class="roman-key">dwarf galaxies from DESI</span>,
-    obtaining some of the first weak-lensing measurements around spectroscopically
-    confirmed dwarfs.
-    Together, these studies map the galaxy&ndash;halo connection from clusters
-    down to dwarfs, providing key inputs for tests of dark matter
-    and models of galaxy formation.
-</p>
-								<ul class="actions">
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2020ApJ...897...15T/abstract" class="button">Read Paper 1</a></li>
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2025arXiv250920458T/abstract" class="button">Read Paper 2</a></li>
-                           <li><a href="https://ui.adsabs.harvard.edu/abs/2026arXiv261024104A" class="button">Read Paper 3</a></li>
-								</ul>
-							</div>
-						</section>
-						<section class="spotlight">
-							<div class="image"><img src="assets/images/floatchart.png" alt="Methods and tools" /></div><div class="content">
-								<h2>Methods and tools:<br />simulations and ML-based inference</h2>
-								<p>I develop computational tools and simulations for current and next-generation surveys. We have built a neural-network&ndash;based likelihood evaluation tool that emulates the mapping between cosmological parameters and summary statistics, enabling fast and accurate Bayesian inference. I am also involved in the development of high-fidelity mock catalogs for DES, Roman, and LSST.</p>
-								<ul class="actions">
-									<li><a href="https://ui.adsabs.harvard.edu/abs/2023JCAP...01..016T/abstract" class="button">Read Paper 1</a></li>
-									<li><a href="https://arxiv.org/abs/2610.24066" class="button">Read Paper 2</a></li>
-									<li><a href="https://chunhaoto.com/cardinalsim/" target="_blank" rel="noopener noreferrer" class="button">Cardinal Mocks</a></li>
-								</ul>
-							</div>
-						</section>
+							<section class="rs-theme rs-0" id="theme-tools">
+								<article class="rs-topic">
+									<header><span class="rs-label">Both themes</span><h3>Methods and tools</h3></header>
+									<figure>
+										<a href="assets/images/floatchart.png" target="_blank" rel="noopener" title="Open full-size figure"><img src="assets/images/floatchart.png" width="1970" height="773" alt="Flow chart from an input cosmology, through simulations and galaxy catalogs, to cosmology constraints" loading="lazy" /></a>
+										<figcaption>I create and use simulated surveys to test whether our multi-probe analysis recovers the input cosmology.</figcaption>
+									</figure>
+									<p>I model astrophysical and observational systematics across multiple observables and propagate their uncertainties jointly into cosmological constraints. I developed the <span class="key">Cardinal</span> simulations for end-to-end validation and <span class="key">LINNA</span>, a neural network framework that accelerates high-dimensional cosmological inference by up to a factor of 50.</p>
+									<ul class="actions fixed">
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2024ApJ...961...59T/abstract" class="button" title="Cardinal mock catalogs (To et al. 2024)" aria-label="Paper 1, Cardinal mock catalogs (To et al. 2024)" target="_blank" rel="noopener noreferrer">Paper 1</a></li>
+										<li><a href="https://ui.adsabs.harvard.edu/abs/2023JCAP...01..016T/abstract" class="button" title="LINNA (To et al. 2023)" aria-label="Paper 2, LINNA (To et al. 2023)" target="_blank" rel="noopener noreferrer">Paper 2</a></li>
+										<li><a href="https://chunhaoto.com/cardinalsim/" class="button" title="The Cardinal Simulation website" target="_blank" rel="noopener noreferrer">Cardinal Mocks</a></li>
+									</ul>
+									<aside class="rs-press" aria-label="LINNA blog post">
+										<span class="rs-label">LINNA</span>
+										<a href="https://kipac.stanford.edu/highlights/exploring-cosmos-while-preserving-spaceship-earth" target="_blank" rel="noopener noreferrer" title="Exploring the Cosmos while Preserving Spaceship Earth" aria-label="KIPAC blog (2022), Exploring the Cosmos while Preserving Spaceship Earth">KIPAC blog (2022)</a>
+									</aside>
+								</article>
+							</section>
+
+						</div>
 					</section>
 
 				<!-- Publications Banner -->
@@ -279,7 +355,7 @@
 							<div class="pub-overview">
 								<div class="pub-chart-wrap">
 									<div class="pub-chart-container">
-										<canvas id="pub-chart"></canvas>
+										<canvas id="pub-chart" aria-label="Publications by research topic" role="img"></canvas>
 										<div class="pub-chart-center">
 											<div id="pub-chart-total" class="pub-chart-number">&mdash;</div>
 											<div class="pub-chart-label">papers</div>
@@ -337,6 +413,8 @@
 							</ul>
 						</div>
 					</section>
+
+			</main>
 
 				<!-- Footer / Contact -->
 					<footer id="footer">

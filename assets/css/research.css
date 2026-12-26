@@ -1,0 +1,305 @@
+/* Homepage text links. Keep the surrounding type and mark each link with
+   a thin line in the section's accent color, or the site's gold elsewhere. */
+.landing :where(p, figcaption, .rs-press, .pub-hover-panel, .copyright) a:not(.button, .icon) {
+    text-decoration: underline 1px var(--rs-accent, #d4a853);
+    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: auto;
+}
+.landing :where(p, figcaption, .rs-press, .pub-hover-panel, .copyright) a:not(.button, .icon):is(:hover, :focus-visible) {
+    color: var(--rs-accent, #e3bf74);
+    text-decoration-thickness: 2px;
+}
+.landing :where(p, figcaption, .rs-press, .pub-hover-panel, .copyright, .rs-topic figure) a:focus-visible {
+    outline: 2px solid var(--rs-accent, #e3bf74);
+    outline-offset: 3px;
+}
+
+/* ─── Research section of index.html ──────────────────────────────────
+   Lensing introduction, two themes and shared methods, then one row per
+   topic: text and paper buttons on the left, one figure on the right.
+   Colours: violet = Theme 1, blue = Theme 2, gold = tools.
+   ───────────────────────────────────────────────────────────────────── */
+
+#research-content { background-color: rgba(18, 15, 23, 0.86); }
+
+.research {
+    --rs-muted: rgba(255, 255, 255, 0.68);
+    --rs-line: rgba(226, 232, 240, 0.17);
+    max-width: 74em;
+    margin: 0 auto;
+    padding: 5em 3em;
+    color: rgba(255, 255, 255, 0.88);
+    letter-spacing: 0.03em;
+}
+
+.rs-1 { --rs-accent: #cdb4f6; }
+.rs-2 { --rs-accent: #7cc4e8; }
+.rs-0 { --rs-accent: #e3bf74; }
+
+.research p { margin: 0; }
+.research p,
+.research figcaption { text-wrap: pretty; }   /* no single words left on the last line */
+
+.rs-label {
+    display: block;
+    color: var(--rs-accent);
+    font-size: 0.74em;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+/* The two lensing measurements link to the corresponding research sections. */
+.rs-overview > p {
+    max-width: 54em;
+    font-size: 1.08em;
+    line-height: 1.65;
+    letter-spacing: 0.015em;
+}
+.rs-overview > p strong { color: inherit; }
+
+.rs-overview > p a {
+    color: var(--rs-accent);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rs-overview nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5em;
+    margin-top: 2em;
+}
+.rs-overview nav .rs-1 {
+    --panel-bg: #2b223b;
+    --panel-border: #786390;
+}
+.rs-overview nav .rs-2 {
+    --panel-bg: #142c3c;
+    --panel-border: #46748e;
+}
+.rs-overview nav a {
+    display: grid;
+    align-content: start;
+    gap: 0.7em;
+    padding: clamp(1.35em, 2.5vw, 2em);
+    border: 1px solid var(--panel-border);
+    border-top: 4px solid var(--rs-accent);
+    border-radius: 5px;
+    background-color: var(--panel-bg);
+    color: #f1eff4;
+    line-height: 1.55;
+    letter-spacing: 0.015em;
+    text-wrap: pretty;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rs-overview .rs-label { font-size: 0.8em; }
+.rs-overview nav a strong {
+    font-size: 1.4em;
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+.rs-overview nav a:hover,
+.rs-overview nav a:focus-visible {
+    border-color: var(--rs-accent);
+    box-shadow: inset 0 0 0 1px var(--rs-accent);
+}
+.rs-overview nav a:hover strong,
+.rs-overview nav a:focus-visible strong { color: var(--rs-accent); }
+.rs-overview nav a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* Align the two questions even when one title takes an extra line. */
+@supports (grid-template-rows: subgrid) {
+    @media screen and (min-width: 737px) {
+        .rs-overview nav a:not(.rs-0) { grid-row: span 3; grid-template-rows: subgrid; }
+    }
+}
+
+/* A single shared methods panel spans both themes. */
+.rs-overview nav .rs-0 {
+    --panel-bg: #2c261e;
+    --panel-border: #806e48;
+    grid-column: 1 / -1;
+}
+.rs-methods-title { display: grid; gap: 0.35em; }
+@media screen and (min-width: 737px) {
+    .rs-overview nav .rs-0 {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: center;
+        column-gap: clamp(1.35em, 2.5vw, 2em);
+        padding-block: 1.4em;
+    }
+    .rs-methods-title {
+        border-right: 1px solid var(--panel-border);
+        padding-right: clamp(1.35em, 2.5vw, 2em);
+    }
+}
+
+/* ── Themes and topics ── */
+.rs-theme {
+    margin-top: 4em;
+    padding-top: 3em;
+    border-top: 1px solid var(--rs-line);
+    scroll-margin-top: 3em;
+}
+
+.rs-theme h3 {
+    text-wrap: balance;
+    margin: 0.3em 0 0 0;
+    font-size: 1.75em;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+    text-transform: none;
+}
+
+.rs-topic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24em;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4em;
+    margin-top: 3.5em;
+}
+.rs-theme > .rs-topic:first-child { margin-top: 0; }
+
+.rs-topic > h4,
+.rs-topic > header { grid-column: 1; grid-row: 1; margin: 0 0 1em 0; }
+.rs-topic > h4 { margin-top: -0.4em; }   /* lines its capitals up with the top of the figure */
+.rs-topic > p { grid-column: 1; grid-row: 2; }
+.rs-topic > ul { grid-column: 1; grid-row: 3; }
+
+.rs-topic figure { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+.rs-topic figure > a {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #000;
+    border-radius: 4px;
+}
+.rs-topic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    clip-path: inset(1px);   /* hides the hairline at the edge of one figure */
+}
+.rs-topic figcaption {
+    margin-top: 0.7em;
+    color: var(--rs-muted);
+    font-size: 0.85em;
+    line-height: 1.55;
+}
+
+/* Give the wide simulation diagram its own row so its labels are legible. */
+#theme-tools .rs-topic {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+}
+#theme-tools .rs-topic > p { max-width: 54em; }
+#theme-tools figure {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    max-width: 48em;
+    margin: 1.5em auto 0;
+}
+#theme-tools figure > a {
+    max-width: 36em;
+    margin-inline: auto;
+    aspect-ratio: auto;
+}
+#theme-tools img { height: auto; clip-path: none; }
+#theme-tools figcaption { text-align: center; }
+#theme-tools .rs-topic > ul { grid-row: 4; }
+
+/* The original plot contains two 687px square fields separated by 4px.
+   Show both at their native proportions and typeset the labels at page size. */
+@media screen and (min-width: 981px) {
+    .rs-topic.rs-roman {
+        grid-template-columns: minmax(0, 1fr) 46%;
+        column-gap: 2.5em;
+    }
+}
+.rs-roman figure > a {
+    aspect-ratio: auto;
+    background: transparent;
+    color: #fff;
+}
+.rs-survey-labels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.92em;
+    letter-spacing: 0.015em;
+    line-height: 1.4;
+    margin-bottom: 0.55em;
+}
+.rs-survey-labels span:first-child { color: #ffe37a; }
+.rs-survey-labels span:last-child { color: #a1ebed; }
+.rs-fields {
+    display: block;
+    position: relative;
+    aspect-ratio: 1378 / 687;
+    overflow: hidden;
+    border-radius: 4px;
+}
+.rs-fields img {
+    position: absolute;
+    /* In Roman.png the field pair starts at (556, 138) in a 1992 by 876 plot. */
+    left: calc(-100% * 556 / 1378);
+    top: calc(-100% * 138 / 687);
+    width: calc(100% * 1992 / 1378);
+    max-width: none;
+    height: auto;
+    clip-path: none;
+}
+@media screen and (min-width: 737px) and (max-width: 980px) {
+    .rs-topic.rs-roman { display: block; }
+    .rs-roman figure { max-width: 38em; margin: 1.5em auto; }
+}
+
+/* Paper buttons: the site's own button, a little narrower so four fit in a row */
+.research .actions { gap: 0.75em; margin: 1.75em 0 0 0; }
+.research .actions li { padding: 0; }
+.research .actions .button { display: block; padding: 0 1.5em; }
+
+/* Press coverage below the paper links */
+.rs-press {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25em 1em;
+    margin-top: 1em;
+}
+.rs-press a {
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+/* ── Tablets and phones ── */
+@media screen and (max-width: 980px) {
+    .research { padding: 4em 2em; }
+    .rs-topic { grid-template-columns: minmax(0, 1fr) 19em; column-gap: 2.5em; }
+    .rs-overview nav { gap: 1em; }
+    .rs-overview nav a strong { font-size: 1.25em; }
+}
+
+/* Phones: heading, figure, text, buttons */
+@media screen and (max-width: 736px) {
+    .research { padding: 3em 1.25em; }
+    .rs-overview > p { font-size: 1em; }
+    .rs-overview nav { grid-template-columns: minmax(0, 1fr); margin-top: 1.5em; }
+    .rs-overview nav a { padding: 1.25em; gap: 0.55em; }
+    .rs-theme h3 { font-size: 1.45em; }
+    .rs-topic { display: block; margin-top: 3em; }
+    .rs-topic > h4 { margin-top: 0; }
+    #theme-tools figure { margin: 0 0 1.25em; }
+    .rs-topic figure { margin: 0 0 1.25em 0; }
+    .research .actions { gap: 0.6em; margin-top: 1.25em; }
+    .research .actions .button { padding: 0 1.1em; height: 3.125em; line-height: 3.125em; }
+}

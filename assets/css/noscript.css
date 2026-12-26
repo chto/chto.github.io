@@ -6,7 +6,7 @@
 
 /* Banner */
 
-	body.is-preload #banner h2 {
+	body.is-preload #banner :is(h1, h2) {
 		-moz-transform: none;
 		-webkit-transform: none;
 		-ms-transform: none;
@@ -14,7 +14,7 @@
 		opacity: 1;
 	}
 
-		body.is-preload #banner h2:before, body.is-preload #banner h2:after {
+		body.is-preload #banner :is(h1, h2):before, body.is-preload #banner :is(h1, h2):after {
 			width: 100%;
 		}
 

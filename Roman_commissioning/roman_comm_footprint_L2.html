@@ -4,7 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if (window.parent !== window) document.documentElement.classList.add('embedded');</script>
-<title>Roman WFI Commissioning Footprint (L2)</title>
+<title>Roman WFI Commissioning Footprint (L2) | Chun-Hao To</title>
+<meta name="description" content="Explore Roman WFI Commissioning Footprint (L2) data on an interactive sky map. Select Roman Space Telescope exposures by program, date, or filter." />
+<meta name="author" content="Chun-Hao To" />
+<link rel="canonical" href="https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L2.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Chun-Hao To" />
+<meta property="og:url" content="https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L2.html" />
+<meta property="og:title" content="Roman WFI Commissioning Footprint (L2) | Chun-Hao To" />
+<meta property="og:description" content="Explore Roman WFI Commissioning Footprint (L2) data on an interactive sky map. Select Roman Space Telescope exposures by program, date, or filter." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L2.html#page",
+  "url": "https://chunhaoto.com/Roman_commissioning/roman_comm_footprint_L2.html",
+  "name": "Roman WFI Commissioning Footprint (L2) | Chun-Hao To",
+  "description": "Explore Roman WFI Commissioning Footprint (L2) data on an interactive sky map. Select Roman Space Telescope exposures by program, date, or filter.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://chunhaoto.com/#website"
+  },
+  "author": {
+    "@id": "https://chunhaoto.com/#person",
+    "@type": "Person",
+    "name": "Chun-Hao To",
+    "url": "https://chunhaoto.com/"
+  }
+}
+</script>
 <style>
 /* == site styling (embed_patch.py) == */
 /* Styled to match the Roman Commissioning page (chunhaoto.com). */
@@ -144,6 +172,29 @@ html.embedded #map-container { flex:none; aspect-ratio:2 / 1; }
   #tooltip { max-width:calc(100vw - 24px); }
   html.embedded #map-container { aspect-ratio:auto; height:62vw; min-height:220px; }
 }
+/* == phone layout == */
+#ctrl-toggle { display:none; }
+@media (max-width: 600px) {
+  /* Controls: only "Color by" until "More options" is tapped */
+  #ctrl-toggle { display:inline-block; margin-left:auto; }
+  #header.collapsed > .ctrl ~ .ctrl { display:none; }
+  #header > .ctrl:first-of-type { flex-wrap:wrap; }
+  /* Scrolling page with the map at its natural 2:1 shape (standalone and embedded) */
+  html, body, html.embedded, html.embedded body { height:auto; overflow:visible; }
+  #map-container, html.embedded #map-container { flex:none; height:auto; min-height:0; aspect-ratio:auto; }
+  #map-container svg { height:auto; aspect-ratio:2 / 1; }
+  /* Timeline caption above the chart so the chart gets the full width */
+  #timeline-wrap { flex-direction:column; align-items:stretch; gap:2px; padding-top:6px; }
+  #tl-caption { width:auto; }
+  #timeline { flex:none; width:100%; height:62px; }
+}
+/* Horizontal colour bar under the map (phones) */
+#colorbar-container.horiz { position:static; transform:none; margin:4px 14px 12px; padding:0;
+  background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; border-radius:0; }
+#colorbar-container.horiz > div { flex-direction:column-reverse !important; align-items:stretch !important; gap:3px !important; }
+#colorbar-container.horiz #cb-title { text-align:left; font-size:12px; margin-bottom:4px; max-width:none; }
+#colorbar-container.horiz #colorbar-canvas { width:100%; height:10px; }
+#colorbar-container.horiz #cb-labels { width:auto; height:15px; }
 </style>
 </head>
 <body>
@@ -151,7 +202,7 @@ html.embedded #map-container { flex:none; aspect-ratio:2 / 1; }
 <div id="header">
   <h1>Roman WFI Commissioning Footprint (L2)</h1>
   <div class="ctrl">
-    <label>Color by:</label>
+    <label for="color-qty">Color by:</label>
     <select id="color-qty">
       <option value="n" selected>N exposures</option>
       <option value="t">Total exposure time (s)</option>
@@ -160,10 +211,10 @@ html.embedded #map-container { flex:none; aspect-ratio:2 / 1; }
     </select>
     <label><input type="checkbox" id="log-scale"> log</label>
   </div>
-  <div class="ctrl"><label>Program:</label><select id="sel-prog"></select></div>
-  <div class="ctrl"><label>Exp. type:</label><select id="sel-etype"></select></div>
-  <div class="ctrl"><label>Filter:</label><select id="sel-filt"></select></div>
-  <div class="ctrl"><label>Dither:</label><select id="sel-dith"></select></div>
+  <div class="ctrl"><label for="sel-prog">Program:</label><select id="sel-prog"></select></div>
+  <div class="ctrl"><label for="sel-etype">Exp. type:</label><select id="sel-etype"></select></div>
+  <div class="ctrl"><label for="sel-filt">Filter:</label><select id="sel-filt"></select></div>
+  <div class="ctrl"><label for="sel-dith">Dither:</label><select id="sel-dith"></select></div>
   <div class="ctrl" id="time-ctrl"><label>UTC from</label><input type="datetime-local" id="t-from" step="3600">
     <label>to</label><input type="datetime-local" id="t-to" step="3600"><button id="t-all-btn">All dates</button></div>
   <div class="ctrl">
@@ -201,7 +252,7 @@ html.embedded #map-container { flex:none; aspect-ratio:2 / 1; }
 </div>
 
 <div id="map-container">
-  <svg id="map"></svg>
+  <svg id="map" role="img" aria-label="Sky coverage of Roman Wide Field Instrument commissioning exposures"></svg>
   <div id="tooltip"></div>
   <div id="colorbar-container">
     <div id="cb-title"></div>
@@ -661,6 +712,27 @@ function updateColors() {
 }
 
 function drawColorbar(vmin, vmax, label, fmt, useLog) {
+  window._cbLast = [vmin, vmax, label, fmt, useLog];
+  const cbBox = document.getElementById("colorbar-container");
+  const horiz = !!(window.matchMedia && window.matchMedia("(max-width: 600px)").matches);
+  cbBox.classList.toggle("horiz", horiz);
+  if (horiz) {
+    const c = document.getElementById("colorbar-canvas"), cx = c.getContext("2d");
+    c.width = 220; c.height = 1;
+    for (let x = 0; x < 220; x++) { cx.fillStyle = colormap(x/219); cx.fillRect(x, 0, 1, 1); }
+    document.getElementById("cb-title").textContent = label;
+    const lab = document.getElementById("cb-labels");
+    lab.innerHTML = "";
+    for (let i = 0; i <= 4; i++) {
+      const frac = i/4, v = vmin + frac*(vmax - vmin);
+      const el = document.createElement("div");
+      const tx = i === 0 ? "0" : i === 4 ? "-100%" : "-50%";
+      el.style.cssText = `position:absolute; top:0; left:${frac*100}%; transform:translateX(${tx}); font-size:11px; color:#1d1d1f; font-variant-numeric:tabular-nums; white-space:nowrap;`;
+      el.textContent = useLog ? Number(Math.pow(10, v)).toPrecision(3) : v.toFixed(fmt);
+      lab.appendChild(el);
+    }
+    return;
+  }
   const canvas = document.getElementById("colorbar-canvas");
   const ctx = canvas.getContext("2d");
   canvas.width = 24; canvas.height = 220;
@@ -905,6 +977,25 @@ applyView();
   window.addEventListener('load', send);
   if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
   else window.addEventListener('resize', send);
+})();
+</script>
+<script>
+/* == phone layout == : collapsible controls and colour-bar orientation */
+(function () {
+  const h = document.getElementById("header"), first = h && h.querySelector(".ctrl");
+  if (first) {
+    const b = document.createElement("button");
+    b.id = "ctrl-toggle"; b.type = "button";
+    const txt = () => { b.textContent = h.classList.contains("collapsed") ? "More options ▾" : "Fewer options ▴"; };
+    h.classList.add("collapsed"); txt();
+    b.addEventListener("click", () => { h.classList.toggle("collapsed"); txt(); });
+    first.appendChild(b);
+  }
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(max-width: 600px)");
+    const redo = () => { if (window._cbLast) drawColorbar.apply(null, window._cbLast); };
+    if (mq.addEventListener) mq.addEventListener("change", redo); else if (mq.addListener) mq.addListener(redo);
+  }
 })();
 </script>
 </body>

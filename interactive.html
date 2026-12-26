@@ -1,10 +1,43 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 	<head>
-		<title>Interactive &mdash; Chun-Hao To</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="description" content="Interactive visualisations and simulations by Chun-Hao To, Astrophysicist at the University of Chicago" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Cardinal Simulation and Survey Footprints | Chun-Hao To</title>
+		<meta name="description" content="Explore the Cardinal simulation and compare the sky coverage of Roman, Rubin, Euclid, DESI, and other astronomical surveys on an interactive map." />
+		<meta name="author" content="Chun-Hao To" />
+		<link rel="canonical" href="https://chunhaoto.com/interactive.html" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Chun-Hao To" />
+		<meta property="og:url" content="https://chunhaoto.com/interactive.html" />
+		<meta property="og:title" content="Cardinal Simulation and Survey Footprints | Chun-Hao To" />
+		<meta property="og:description" content="Explore the Cardinal simulation and compare the sky coverage of Roman, Rubin, Euclid, DESI, and other astronomical surveys on an interactive map." />
+		<meta property="og:image" content="https://chunhaoto.com/assets/images/interactive-footprint.jpg" />
+		<meta property="og:image:alt" content="Overlapping survey footprints on an all-sky map" />
+		<meta property="og:image:width" content="1000" />
+		<meta property="og:image:height" content="625" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script type="application/ld+json">
+		{
+		  "@context": "https://schema.org",
+		  "@type": "CollectionPage",
+		  "@id": "https://chunhaoto.com/interactive.html#page",
+		  "url": "https://chunhaoto.com/interactive.html",
+		  "name": "Cardinal Simulation and Survey Footprints | Chun-Hao To",
+		  "description": "Explore the Cardinal simulation and compare the sky coverage of Roman, Rubin, Euclid, DESI, and other astronomical surveys on an interactive map.",
+		  "inLanguage": "en",
+		  "isPartOf": {
+		    "@id": "https://chunhaoto.com/#website"
+		  },
+		  "author": {
+		    "@id": "https://chunhaoto.com/#person",
+		    "@type": "Person",
+		    "name": "Chun-Hao To",
+		    "url": "https://chunhaoto.com/"
+		  },
+		  "image": "https://chunhaoto.com/assets/images/interactive-footprint.jpg"
+		}
+		</script>
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/stars.css" />
 		<link rel="stylesheet" href="assets/css/publications.css" />
@@ -15,7 +48,7 @@
 			   main.css so the Spectral theme stays untouched. */
 			.interactive-grid {
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+				grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 				gap: 2.5em;
 				text-align: left;
 			}
@@ -52,7 +85,10 @@
 				flex-direction: column;
 				flex: 1;
 			}
-			.interactive-card h3 { margin: 0 0 .35em 0; }
+			.interactive-card h2 { margin: 0 0 .35em 0; font-size: 1.15em; }
+			@media screen and (max-width: 736px) {
+				.interactive-card h2 { font-size: 1em; }
+			}
 			.interactive-card .tag {
 				font-size: .62em;
 				letter-spacing: .2em;
@@ -88,8 +124,8 @@
 
 				<!-- Header -->
 					<header id="header">
-						<h1><a href="index.html">Chun-Hao To</a></h1>
-						<nav id="nav">
+						<div class="site-name"><a href="index.html">Chun-Hao To</a></div>
+						<nav id="nav" aria-label="Main navigation">
 							<ul>
 								<li class="special">
 									<a href="#menu" class="menuToggle"><span>Menu</span></a>
@@ -101,7 +137,7 @@
 											<li><a href="index.html#publications">Publications</a></li>
 											<li><a href="index.html#mentoring">Mentoring &amp; Outreach</a></li>
 											<li><a href="index.html#presentations">Presentations</a></li>
-											<li><a href="assets/docs/Chun_Hao_To_CV.pdf" target="_blank">CV</a></li>
+											<li><a href="assets/docs/Chun_Hao_To_CV.pdf" target="_blank" rel="noopener">CV</a></li>
 											<li><a href="interactive.html">Interactive</a></li>
 										</ul>
 									</div>
@@ -110,10 +146,12 @@
 						</nav>
 					</header>
 
+			<main>
+
 				<!-- Banner -->
 					<section class="section-banner pub-page-banner">
 						<div class="inner">
-							<h2>Interactive</h2>
+							<h1>Interactive</h1>
 						</div>
 					</section>
 
@@ -127,57 +165,29 @@
 							<div class="interactive-grid">
 
 								<div class="interactive-card">
-									<a href="iframe/Roman/" class="shot">
-										<img src="assets/images/interactive-roman.jpg" alt="The Roman Space Telescope crossing a deep field" loading="lazy" />
-									</a>
-									<div class="body">
-										<div class="tag">3D &middot; WebGL</div>
-										<h3>Roman Space Telescope Flyby</h3>
-										<p>NASA's Nancy Grace Roman Space Telescope crossing a deep field, rendered live from the observatory model. Drag it to stop the pass and turn it over; let go and it flies on.</p>
-										<ul class="actions">
-											<li><a href="iframe/Roman/" class="button">Open</a></li>
-										</ul>
-									</div>
-								</div>
-
-								<div class="interactive-card">
-									<a href="https://chunhaoto.com/clusterquarto/#/section" class="shot" target="_blank" rel="noopener noreferrer">
-										<img src="assets/images/interactive-clusterquarto.jpg" alt="Galaxy cluster fly around" loading="lazy" />
-									</a>
-									<div class="body">
-										<div class="tag">Walkthrough</div>
-										<h3>Galaxy Clusters as a Cosmological Probe</h3>
-										<p>A background I used for cluster talk.</p>
-										<ul class="actions">
-											<li><a href="https://chunhaoto.com/clusterquarto/#/section" class="button" target="_blank" rel="noopener noreferrer">Open</a></li>
-										</ul>
-									</div>
-								</div>
-
-								<div class="interactive-card">
 									<a href="https://chunhaoto.com/cardinalsim/" class="shot" target="_blank" rel="noopener noreferrer">
-										<img src="assets/images/interactive-cardinalsim.jpg" alt="The Cardinal Simulation" loading="lazy" />
+										<img src="assets/images/interactive-cardinalsim.jpg" width="1000" height="625" alt="The Cardinal Simulation" loading="lazy" />
 									</a>
 									<div class="body">
 										<div class="tag">Simulation</div>
-										<h3>The Cardinal Simulation</h3>
+										<h2>The Cardinal Simulation</h2>
 										<p>Synthetic sky catalogues built for wide imaging surveys &mdash; the data, the people behind it, and how it improves on its predecessors.</p>
 										<ul class="actions">
-											<li><a href="https://chunhaoto.com/cardinalsim/" class="button" target="_blank" rel="noopener noreferrer">Open</a></li>
+											<li><a href="https://chunhaoto.com/cardinalsim/" class="button" aria-label="Open the Cardinal simulation" target="_blank" rel="noopener noreferrer">Open</a></li>
 										</ul>
 									</div>
 								</div>
 
 								<div class="interactive-card">
 									<a href="assets/interactive/footprint_interactive.html" class="shot">
-										<img src="assets/images/interactive-footprint.jpg" alt="All-sky map of overlapping survey footprints" loading="lazy" />
+										<img src="assets/images/interactive-footprint.jpg" width="1000" height="625" alt="All-sky map of overlapping survey footprints" loading="lazy" />
 									</a>
 									<div class="body">
 										<div class="tag">Sky map</div>
-										<h3>Survey Footprints</h3>
+										<h2>Survey Footprints</h2>
 										<p>We have entered a decade of multiwavelength surveys, with optical, infrared, X-ray, and CMB experiments mapping much of the same sky. Toggle each footprint to see where they overlap, and where combining them can deliver more science than any one survey alone.</p>
 										<ul class="actions">
-											<li><a href="assets/interactive/footprint_interactive.html" class="button">Open</a></li>
+											<li><a href="assets/interactive/footprint_interactive.html" class="button" aria-label="Open the survey footprint map">Open</a></li>
 										</ul>
 									</div>
 								</div>
@@ -185,6 +195,8 @@
 							</div>
 						</div>
 					</section>
+
+			</main>
 
 				<!-- Footer / Contact -->
 					<footer id="footer">
