@@ -52,12 +52,14 @@
 
 /* The two lensing measurements link to the corresponding research sections. */
 .rs-overview > p {
+    /* Match About Me and use the site’s standard emphasis. */
+    color: #d8d2c4;
     max-width: 54em;
     font-size: 1.08em;
     line-height: 1.65;
     letter-spacing: 0.015em;
 }
-.rs-overview > p strong { color: inherit; }
+.rs-overview > p + p { margin-top: 1em; }
 
 .rs-overview > p a {
     color: var(--rs-accent);
