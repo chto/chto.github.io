@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the sitemap dates come from git history
 
       - name: Fetch publications from ADS
         env:
@@ -46,4 +48,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add assets/data/publications.json
           git diff --staged --quiet || git commit -m "Update publications from ADS"
+          python3 .github/scripts/make_sitemap.py
+          git add sitemap.xml
+          git diff --staged --quiet || git commit -m "Update sitemap dates"
           git push
